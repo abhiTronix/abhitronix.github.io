@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import sharp from 'sharp';
 import liveAnchors from './live-anchors.json' with { type: 'json' };
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'URL checks do not depend on the device'));
@@ -66,4 +67,12 @@ test('no page links to a missing file, page or heading', async ({ request }) => 
 
 test('other repos own these paths', () => {
   for (const dir of ['vidgear', 'deffcode', 'fast-mcp-gears']) expect(existsSync(`dist/${dir}`), dir).toBe(false);
+});
+
+test('published pictures carry no camera metadata such as GPS', async () => {
+  const pictures = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(jpe?g|webp|avif)$/i.test(f));
+  expect(pictures.length).toBeGreaterThan(50);
+  const tagged = [];
+  for (const f of pictures) if ((await sharp(`dist/${f}`).metadata()).exif) tagged.push(f);
+  expect(tagged).toEqual([]);
 });
