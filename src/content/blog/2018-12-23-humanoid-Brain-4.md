@@ -1,19 +1,15 @@
 ---
-layout: post
 title: "Designing a Humanoid Brain-4"
 subtitle: 'Part-4: Manav: A Humanoid AI'
-author: "abhiTronix"
-header-img: "img/brain-bg-4.png"
-header-mask: 0.2
+scene: brain
 tags:
   - Humanoid
   - Deep Learning
   - Matson
   - Manav
   - Deep Vision
-  - Speech recognition
+  - Speech Recognition
   - Artificial Intelligence
-  
 ---
 
 Update: 23 December 2018
@@ -54,8 +50,8 @@ Manav is a kind of **Artificially Intelligent Robot**, where both the Robotics H
 
 ### Real-Time Voice Interactions(*over mic*):
 Here are few initial Manav - user interactions, showcasing its *Speech Recognition and Synthesis* capabilities in Real-Time:
-- <iframe width="480" height="270" src="https://www.youtube.com/embed/tyEizsXhGhQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-- <iframe width="480" height="270" src="https://www.youtube.com/embed/Sce9jfGkDmY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+- <iframe src="https://www.youtube-nocookie.com/embed/tyEizsXhGhQ" title="Video: Manav - A Humanoid AI [Part-1]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+- <iframe src="https://www.youtube-nocookie.com/embed/Sce9jfGkDmY" title="Video: Manav - A Humanoid AI [Part-2]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 ### Migration to Python3:
 [Matson](https://abhitronix.github.io/2018/12/20/humanoid-Brain-3/#matson-the-talking-ai) AI was initially written in python 2.7 but Python 2.7 will not be maintained past 2020. Therefore I decided to parse my algorithms into Python-3 to maintain future compatibility in our Manav AI, But it takes large scale modifications in the source code & must be done without breaking the binaries, which is the most tiring task itself. Luckily, I came across [**Naomi Project**](https://github.com/NaomiProject/Naomi), the latest fork of [*Jasper Project*](https://jasperproject.github.io/#about), is already ported in Python-3 and currently being developed. Thus made conversion way simpler, So huge thanks to DEVS of this project.

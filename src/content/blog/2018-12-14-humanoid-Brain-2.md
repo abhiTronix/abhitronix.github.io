@@ -1,15 +1,11 @@
 ---
-layout: post
 title: "Designing a Humanoid Brain-2"
 subtitle: 'Part-2: Artificial Intelligence (AI) vs. Machine Learning (ML) vs. Deep Learning (DL)'
-author: "abhiTronix"
-header-img: "img/brain-bg-2.jpeg"
-header-mask: 0.2
+scene: brain
 tags:
   - Deep Learning
   - Artificial Intelligence
   - Machine Learning
-  
 ---
 
 Update: 14 December 2018

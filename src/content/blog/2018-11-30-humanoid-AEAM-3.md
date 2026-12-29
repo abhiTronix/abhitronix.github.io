@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "Advanced Eyes Articulate Mechanism(AEAM)-3"
 subtitle: 'Part-3: Video Stabilization Implementation'
-author: "abhiTronix"
-header-img: "img/AEAM-3-bg.jpg"
-header-mask: 0.2
+scene: eye
 tags:
   - Humanoid
   - Deep Vision
@@ -12,7 +9,6 @@ tags:
   - AEAM
   - Stabilization
   - Artificial Intelligence
-  
 ---
 
 Update: 30 November 2018
@@ -27,7 +23,7 @@ This is the final post of [**AEAM**](https://abhitronix.github.io/2018/10/25/hum
 
 ### A Brief Insight:
 
-<iframe width="480" height="360" src="https://www.youtube.com/embed/ATOrwKoREuQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/ATOrwKoREuQ" title="Video: Sam and Cocoa - rolling shutter removed and stabilized" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">YouTube State of the Art Stabilizer</p>
 
 Video stabilization refers to a family of methods used to reduce the blurring & distortion associated with the motion of the camera. In other words, it compensates for any angular movement, equivalent to yaw, pitch, roll, and x and y translations of the camera. A related problem common in videos shot from mobile phones. The camera sensors in these phones contain what is known as an electronic rolling shutter. When taking a picture with a rolling shutter camera, the image is not captured instantaneously. Instead, the camera captures the image one row of pixels at a time, with a small delay when going from one row to the next. Consequently, if the camera moves during capture, it will cause image distortions ranging from shear in the case of low-frequency motions (for instance an image captured from a drone) to wobbly distortions in the case of high-frequency perturbations (think of a person walking while recording video). These distortions are especially noticeable in videos where the camera shake is independent across frames. The ability to locate, identify, track and stabilize objects at different poses and backgrounds is important in many real-time video applications. Object detection, tracking, alignment, and stabilization have been a research area of great interest in computer vision and pattern recognition due to the challenging nature of some slightly different objects such as faces, where algorithms should be precise enough to identify, track and focus one individual from the rest.
@@ -50,11 +46,11 @@ So, In order to implement Video Stabilization in OpenCV, I studied & experimente
 1. Video Stabilization Using Point Feature Matching - [Research Paper](https://www.researchgate.net/publication/321589788_Video_Stabilization_Using_Point_Feature_Matching)
 2. MeshFlow Controlled based Video Stabilization - [Research Paper](https://link.springer.com/chapter/10.1007/978-3-319-46466-4_48)  
 
-The first method is already been implemented in Matlab [here](https://www.mathworks.com/help/vision/examples/video-stabilization-using-point-feature-matching.html) and C++ [here](http://nghiaho.com/?p=2093). But unfortunately, there was no source code available for the second method, neither I know any. So I re-implemented both these methods in python. *Wonder why python?*, well, python provides some of the best Extensive Support Libraries, and is suitable for any cross-integration with any other programming language. A summarized explanation of both method is discussed below with suitable examples:  
+The first method is already been implemented in Matlab [here](https://www.mathworks.com/help/vision/examples/video-stabilization-using-point-feature-matching.html) and C++ [here](https://nghiaho.com/?p=2093). But unfortunately, there was no source code available for the second method, neither I know any. So I re-implemented both these methods in python. *Wonder why python?*, well, python provides some of the best Extensive Support Libraries, and is suitable for any cross-integration with any other programming language. A summarized explanation of both method is discussed below with suitable examples:  
 
 ### 1. Video Stabilization Using Point Feature Matching:
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/lLuQhXBtS7w" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/lLuQhXBtS7w" title="Video: (AEAM) Video Stabilization Using Point Feature Matching in OpenCV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">Video Stabilization Using Point Feature Matching in OpenCV(Video)</p>
 
 This method tracks the salient feature array of frames and uses this as an anchor point to cancel out all perturbations relative to it. The original method works for the fixed length video only and not with real-time feed. So I modified this method to work with the real-time output of my AEAM. The modified algorithm works as follows:
@@ -70,7 +66,7 @@ This method tracks the salient feature array of frames and uses this as an ancho
 
 #### Result:
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/hwlbixEG0Rg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/hwlbixEG0Rg" title="Video: (AEAM) Real-Time Video Stabilization Using Point Feature Matching in OpenCV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">Video Stabilization Using Point Feature Matching in OpenCV(Real-Time)</p>
 
 Hence from the resultant stabilized video is as above, depicting the successful implementation of this method in both recorded Video and Real-time application. The graphs shown at the end, in the video is as follows:
@@ -128,7 +124,7 @@ The denoising(*stabilizing*) process can be generalized as follows:
 * The window is moved forward by one frame at each time and the video is denoised frame by frame and this cycle continues.
 
 #### Result:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/38yuHg_DSuQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/38yuHg_DSuQ" title="Video: (AEAM) MeshFlow Controlled Predicted Adaptive Path (PAPs) based Video Stabilization in OpenCV" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">MeshFlow Controlled Video Stabilization in OpenCV</p>
 
 

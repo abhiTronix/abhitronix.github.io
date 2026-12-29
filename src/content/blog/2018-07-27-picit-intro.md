@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "PiciT: A Powerful A.I Cropping Tool"
 subtitle: 'Feel the power of Deep Vision Artificial Intelligence in your hand with a click of a button in PiciT.'
-author: "abhiTronix"
-header-img: "img/post-bg-infinity.jpg"
-header-mask: 0.2
+scene: faces
 tags:
   - Android
   - PiciT

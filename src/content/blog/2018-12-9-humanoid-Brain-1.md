@@ -1,15 +1,11 @@
 ---
-layout: post
 title: "Designing a Humanoid Brain-1"
 subtitle: 'Part-1: What Artificial Intelligence really Is?'
-author: "abhiTronix"
-header-img: "img/brain-bg-1.jpg"
-header-mask: 0.2
+scene: brain
 tags:
   - Deep Learning
   - Artificial Intelligence
   - Machine Learning
-  
 ---
 
 Update: 9 December 2018
@@ -27,11 +23,11 @@ Back in 2017, after finishing my graduation, I decided to pursue my dream of get
 
 Back when **SOPHIA THE ROBOT** first switched on, the world couldn’t get enough. It had a cheery personality, it joked with late-night hosts, it had facial expressions that echoed our own. Here it was, finally — a robot plucked straight out of science fiction, the closest thing to true artificial intelligence that we had ever seen. There’s no doubt that Sophia is an impressive piece of engineering. Hanson Robotics and SingularityNET equipped Sophia with sophisticated neural networks that give Sophia the ability to learn from people and to detect and mirror emotional responses, which makes it seem like the robot has a personality. But in reality, it didn’t take much to convince people of Sophia’s apparent humanity.
 
-<iframe width="871" height="490" src="https://www.youtube.com/embed/ZQrKFAAlxO4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/ZQrKFAAlxO4" title="Video: Sophia the robot Interview: Sophia the robot answers Stylist's philosophical questions" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 As Sophia became more popular and people started to take a closer look, *cracks emerged*. It became harder to believe that Sophia was the all-encompassing artificial intelligence that we all wanted it to be. Over time, articles that might have once oohed and ahhed about *Sophia’s conversational skills became more focused on the fact that they were partially scripted in advance*. Unfortunate when people think Sophia is capable of more or less than she really is, but also said that he doesn’t mind the benefits of the added hype. Hype which, again, has been bolstered by the two companies’ repeated publicity stunts. Highly-publicized projects like Sophia convince us that true AI — human-like and perhaps even conscious — is right around the corner. But in reality, we’re not even close. Take a closer look at the video below ;)
 
-<iframe width="871" height="490" src="https://www.youtube.com/embed/7fnCQC7bLs0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/7fnCQC7bLs0" title="Video: Humanoid Robot Sophia - Almost Human Or PR Stunt" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 > “People think AI is a smart robot that can do things a very smart person would — a robot that knows everything and can answer any question” 
 

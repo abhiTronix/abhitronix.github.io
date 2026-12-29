@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "Advanced Eyes Articulate Mechanism(AEAM)-1"
 subtitle: 'Part-1: Designing, Testing, Modifications and Kinematics Synchronization'
-author: "abhiTronix"
-header-img: "img/AEAM-bg.jpg"
-header-mask: 0.2
+scene: eye
 tags:
   - Humanoid
   - Robotics
@@ -25,7 +22,7 @@ explain briefly the various stages of its development. So let's get to it!
 
 We already are very familiar with the structure of a Human eye, I used to specially learn and drew its structure ditto and neatly for scoring better marks in my school examinations :D. But Human eye is much
 more than we can imagine. Not only a human eye is an organ which reacts to light and pressure. But as a sense organ, it allows vision and helps to provide a three dimensional, moving image, normally colored in daylight. The human eye can differentiate between about 10 million colors and is possibly capable of detecting a single photon. 
-Can you imagine resolution of a human eye? Maybe no, but here it is, according to [this article](http://clarkvision.com/imagedetail/eye-resolution.html), I quote:
+Can you imagine resolution of a human eye? Maybe no, but here it is, according to [this article](https://clarkvision.com/imagedetail/eye-resolution.html), I quote:
 
 > human eye really sees a larger field of view, close to 180 degrees. Let's be conservative and use 120 degrees for the field of view. Then we would see 120 * 120 * 60 * 60 / (0.3 * 0.3) = 576 megapixels. The full angle of human vision would require even more megapixels.
 
@@ -41,7 +38,7 @@ But the initial design wasn't practical and lacks on many things, and this post 
 ### Initial Design:
 
 ![](/img/in-post/manav/AEAM-2.jpg)
-The initial design was hugely inspired by an open-sourced Humanoid design called [**InMoov Humanoid**](http://inmoov.fr). The design covers almost all the aspects required for my design.
+The initial design was hugely inspired by an open-sourced Humanoid design called [**InMoov Humanoid**](https://inmoov.fr). The design covers almost all the aspects required for my design.
 
 The design consists:
 - various 3D designed & printed parts
@@ -56,13 +53,13 @@ and I preferred my own control mechanism and the controlling is done by:
 - 1x decent variable Power Supply 
 
 ### Working and Testing:
-* The initial design was controlled by 4 servos([**Tower Pro Sg90**](http://www.towerpro.com.tw/product/sg90-7/), in my case), the 2-2 servos on either side of the eyes provides flexible up-down and left-right motion capabilities to each eye respectively.
+* The initial design was controlled by 4 servos([**Tower Pro Sg90**](https://www.towerpro.com.tw/product/sg90-7/), in my case), the 2-2 servos on either side of the eyes provides flexible up-down and left-right motion capabilities to each eye respectively.
   * The controlling of these servos is done explicitly through [**Adafruit PCA9685 16-Channel Servo Driver**](https://learn.adafruit.com/16-channel-pwm-servo-driver?view=all) which can drive up to 16 servos over [**I2C**](https://www.elprocus.com/i2c-bus-protocol-tutorial-interface-applications/)  with only 2 pins.  The onboard PWM controller will drive all 16 channels simultaneously with no additional Arduino processing overhead. 
     * This driver talks to the [**Arduino Uno**](https://store.arduino.cc/usa/arduino-uno-rev3)(a microcontroller board based on the ATmega328P) which act as the brain, over [**I2C**](https://www.elprocus.com/i2c-bus-protocol-tutorial-interface-applications/)  protocol with only 2 pins. *What's more, you can chain up to 62 of them to control up to 992 servos - all with the same 2 pins!*
 * Anyways, the 4x servos initial was controlled directly with the servos rotational force, But I modified this design with a pull-push mechanism which is accomplished by nylon thread and carefully bent rods, which converts rotational motion of the servos into translational motion. 
 * These Robotics eyes are embedded with tiny cameras(like [**FPV Cameras**](https://www.getfpv.com/fpv/cameras.html)), That provides human retina like seeing capabilities.
 
-<iframe width="871" height="490" src="https://www.youtube.com/embed/extUGuceefo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/extUGuceefo" title="Video: Advanced Robotic Articulated Eye Mechanism (AEAM) - [Part-1]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 The initial design lacks many factors, such as:
 1. Synchronization: Human eyes are synchronized to provide near 180 degrees of Field of View. 
@@ -90,7 +87,7 @@ thus creating necessary PWM signals to control servos.
 
 Therefore with the help of precisely implemented mathematical algorithms, I'm able to implement the Synchronized kinematics in AEAM design. The Final results can be seen as below:  
 
-<iframe width="871" height="490" src="https://www.youtube.com/embed/YDyEieAlE-0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/YDyEieAlE-0" title="Video: Advanced Robotic Articulated Eye Mechanism (AEAM ): [Part-2]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 After solving the synchronization problem my next goal was to implement Deep Vision, Proper Field of View and achieve Stability in AEAM Vision. But that's all for the future posts.
  

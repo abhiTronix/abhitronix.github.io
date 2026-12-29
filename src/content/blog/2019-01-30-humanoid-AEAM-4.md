@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "Advanced Eyes Articulate Mechanism(AEAM)-4"
 subtitle: 'Part-4: Hardware Modification and Various Upgrades'
-author: "abhiTronix"
-header-img: "img/AEAM-4-bg.jpg"
-header-mask: 0.2
+scene: eye
 tags:
   - Humanoid
   - Robotics
@@ -13,7 +10,6 @@ tags:
   - Kinematics
   - 3D printing
   - 3D Modeling
-  
 ---
 
 Update: 30 January 2019
@@ -82,7 +78,7 @@ I 3D printed everything on [**AEAM**](https://abhitronix.github.io/2018/10/25/hu
 **Testing**
 I wrote up some simple test code which moves the eyeball around and here it is in actions(Ball Tracking Algorithm):
 
-<iframe width="653" height="490" src="https://www.youtube.com/embed/UWUayEP_caQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/UWUayEP_caQ" title="Video: Manav Humanoid Active Ball Tracking [Testing Phase-1]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 It's running code that I wrote which emulates some of the neurons in the back of the human eye and in the brain in order to fixate on changes in its field of view
 

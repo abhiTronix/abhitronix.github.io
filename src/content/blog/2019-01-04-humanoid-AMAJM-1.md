@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "Amplitude Manipulated Articulate Jaw Mechanism(AMAJM)-1"
 subtitle: 'Part-1: Circuit Designing and Mechanism Integration'
-author: "abhiTronix"
-header-img: "img/amajm-bg-1.jpg"
-header-mask: 0.2
+scene: jaw
 tags:
   - Humanoid
   - Matson
@@ -12,7 +9,6 @@ tags:
   - AMAJM
   - Arduino
   - Digital Signal Processing
-  
 ---
 
 Update: 04 January 2019
@@ -44,7 +40,7 @@ I designed AMAJM, a advanced articulated mechanism that can somewhat mimic the n
 
 ### Roadmap:
 
-<iframe width="956" height="538" src="https://www.youtube.com/embed/scwOLRYyVbk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/scwOLRYyVbk" title="Video: Bitch Lasagna but it's Played through an Oscilloscope" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">Audio Input Sinusoidal wave on Oscilloscope in Real-Time</p>
 
 Amplitude is the maximum displacement or distance moved by a point on a vibrating body or wave measured from its equilibrium position. It is equal to one-half the length of the vibration path. In our case(Analog sound waves), it is the extent to which air particles are displaced, and this amplitude of sound or sound amplitude is experienced as the loudness of sound. The loudness perception of a sound is determined by the amplitude of the sound waves − the higher the amplitude, the louder the sound.
@@ -98,13 +94,13 @@ The final circuit is as follows:
 ![](/img/in-post/amajm/amajm-1-10.jpg)
 The circuit design(discuss above), is then integrated with our Articulate Jaw Mechanism, in which servo controls the close-open movement of the jaw. The ATmega controllers used for the Arduino Uno contain an onboard 6 channel analog-to-digital (A/D) converter. The converter has 10-bit resolution, returning integers from 0 to 1023. While the main function of the analog pins for most Arduino users is to read analog sensors, the analog pins also have all the functionality of general purpose input/output (GPIO) pins (the same as digital pins 0 - 13). The Arduino senses the change in amplitude of Input Audio Signal  through its [*analog pin*](https://www.arduino.cc/en/Tutorial/AnalogInputPins), thereby Arduino generates the value(*between 0~1023*) displayed the resultant values in the Arduino Serial Terminal as follows:
 
-<iframe width="871" height="490" src="https://www.youtube.com/embed/PEwaonLlr1E" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/PEwaonLlr1E" title="Video: Amplitude Manipulated Articulate Jaw Mechanism(AMAJM) [Test-1]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">Real-time Audio Signal to Serial data Conversion</p>
 
 
 The AMAJM acts between the audio signal generated from Manav's speech synthesis algorithm and the Articulate Jaw Mechanism servo. Therefore achieving real-time performance successfully. The AMAJM final design produces the following real-time result:
 
-<iframe width="480" height="270" src="https://www.youtube.com/embed/W0aUmqkF22c" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/W0aUmqkF22c" title="Video: Amplitude Manipulated Articulate Jaw Mechanism(AMAJM) [Test-2]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <p align="center" style="font-size: 13px; font-style:bold;">Amplitude Manipulated Articulate Jaw Mechanism</p>
 
 

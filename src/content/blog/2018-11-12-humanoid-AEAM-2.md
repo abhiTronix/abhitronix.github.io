@@ -1,10 +1,7 @@
 ---
-layout: post
 title: "Advanced Eyes Articulate Mechanism(AEAM)-2"
 subtitle: 'Part-2: Deep Vision integration and Revamping Field of View(FoV)'
-author: "abhiTronix"
-header-img: "img/AEAM-2-bg.jpg"
-header-mask: 0.2
+scene: eye
 tags:
   - Humanoid
   - Robotics
@@ -14,7 +11,6 @@ tags:
   - Detection
   - Tracking
   - Artificial Intelligence
-  
 ---
 
 Update: 12 November 2018
@@ -75,7 +71,7 @@ The [**AEAM**](https://abhitronix.github.io/2018/10/25/humanoid-AEAM-1/#designin
 4. **Feedback Reception:** The [**Arduino**](https://store.arduino.cc/usa/arduino-uno-rev3) generates a feedback signal in response to the motion, and this feedback is transmitted back to the Raspberry Pi, telling it that motion was successfully executed and [**Arduino**](https://store.arduino.cc/usa/arduino-uno-rev3) is ready to receive another command.  
     And this cycle continues over each frame, that provides real-time performance as seen in the video below:
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/1efCJBKpQ1I" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/1efCJBKpQ1I" title="Video: Advanced Robotics Eyes Articulate Mechanism (AEAM): [Part-3]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 From this video, We can observe that:
 * The Field of View(FoV) is very narrow/limited.
@@ -90,7 +86,7 @@ In the initial approach(as discussed above), I narrowed the Field of View(FoV) o
 * **Slowing Rough Swift Servo Motions:** To minimize distortion due to jitteriness caused by sudden servo motion, I replaced my kinematics motion values, with a set of precisely calculated mathematical ones(by trial and error experiments), so that servo can rotate precisely and with minimal speed. It is now able to compensate for any rough X-Y translations into a rather smoother camera translation without blurring out or losing targets. Thus, minimizing the false positive results. 
 * **Frame by Frame Calibration:** The idea here was that the features/data of each frame are tracked, stored and calibrated prior to the next frame and this filters out unwanted values.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/HTxZ2Rk8wgM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/HTxZ2Rk8wgM" title="Video: Advanced Robotics Eyes Articulate Mechanism (AEAM): [Part-4]" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
 ### Conclusion: 
 As can be seen in the video, the [**AEAM**](https://abhitronix.github.io/2018/10/25/humanoid-AEAM-1/#designing)'s output still quivers while in motion. This can be eliminated by applying Video Stabilization, which is a work in progress. So stay tuned for next post!
