@@ -18,7 +18,8 @@ Projects, robotics posts and a gallery by [Abhishek Thakur](https://github.com/a
 - **Home:** pinned GitHub projects, download numbers and recent posts, over a [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system) that your browser computes live.
 - **Blog:** how a life-sized talking humanoid head was built, from the eyes to the jaw. Each post opens with a curve drawn from its own equation.
 - **Projects:** a timeline since 2017.
-- **Gallery:** 70 photos and 17 videos of the build.
+- **Gallery:** 70 photos of the build and 31 videos of robots, drones and vision projects.
+- **Profile:** work, skills, education and awards.
 
 It works on phones and desktops, in dark and light, by keyboard, with reduced motion and without scripts.
 
@@ -48,6 +49,7 @@ Then open http://localhost:4321.
 |---|---|
 | Posts | `src/content/blog/YYYY-MM-DD-name.md` |
 | About page | `src/content/about.md` |
+| Profile page | `src/pages/profile.astro` |
 | Projects timeline | `src/lib/projects.ts` |
 | Gallery | Add `src/assets/gallery/71.webp` and its title in `src/data/gallery-images.json` |
 | Menu and profile links | `src/lib/site.ts` |

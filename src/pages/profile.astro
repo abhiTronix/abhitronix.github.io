@@ -1,0 +1,156 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import { buttonVariants } from '@/components/ui/button';
+import github from '@/data/github.json';
+import Base from '@/layouts/Base.astro';
+
+// Public page. Keep out: email, phone, grades, customers, and anything internal to an employer.
+const stars = (name: string) => github.pinned.find((p) => p.name === name)!.stargazerCount.toLocaleString('en-US');
+
+const work = [
+  {
+    role: 'Artificial Intelligence Engineer',
+    place: 'TrustwiseAI, remote',
+    dates: 'July 2024 to present',
+    points: [
+      'I build evaluation, guardrails and testing for large language models and AI agents.',
+      'My work covers automated quality tests for safety metrics, datasets for benchmarking and fine-tuning, multi-turn evaluation and agent traces.',
+      'I also build reference agents, compare agent frameworks, review code and mentor interns.',
+    ],
+  },
+  {
+    role: 'Co-op Intern',
+    place: 'Advanced Micro Devices (AMD), Hyderabad',
+    dates: 'January to June 2024',
+    points: ['Automated FPGA design optimization in the Vivado Design Suite with Python, Tcl and machine learning models in scikit-learn.'],
+  },
+  {
+    role: 'Software Engineering Consultant',
+    place: 'MIDL Intelligence, remote',
+    dates: 'August to December 2023',
+    points: ['Built a C++ pipeline that converts live video between H.264 and H.265 with FFmpeg, and added SRT for low-latency delivery over unreliable networks.'],
+  },
+  {
+    role: 'Research Intern',
+    place: 'Philips India, Bengaluru',
+    dates: 'June to July 2023',
+    points: ['Worked on lung cancer detection from CT scans, with an attention-based 3D U-Net in PyTorch and preprocessing in Cython.'],
+  },
+];
+
+const openSource = [
+  {
+    name: 'VidGear',
+    href: 'https://abhitronix.github.io/vidgear/',
+    text: `Video capture, processing and streaming in Python. Maintained since 2019, with ${stars('vidgear')} GitHub stars. AugLy, from Facebook Research, uses it to process video.`,
+  },
+  {
+    name: 'DeFFcode',
+    href: 'https://abhitronix.github.io/deffcode/',
+    text: 'Video frame decoding with FFmpeg from Python. Maintained since 2022, and one of the video readers in BU-CVKit, a computer vision toolkit from Boston University.',
+  },
+  {
+    name: 'Fast MCP Gears',
+    href: 'https://abhitronix.github.io/fast-mcp-gears/',
+    text: 'Video tools for AI agents, over the Model Context Protocol.',
+  },
+  {
+    name: 'Orthotile',
+    href: 'https://github.com/abhiTronix/Orthotile',
+    text: 'Cuts very large aerial images into tiles for machine learning on small machines, then puts them back together.',
+  },
+];
+
+const skills = {
+  Languages: 'Python, C++, C, Embedded C, SQL, Go, Tcl, Cython',
+  'Language models': 'Evaluation, LLM-as-a-judge, guardrails, AI safety, prompt injection and jailbreak detection, hallucination testing, red teaming, RAG, fine-tuning datasets',
+  'AI agents': 'LangChain, LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, PydanticAI, LlamaIndex, MCP, Agent2Agent (A2A)',
+  'Machine learning': 'PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, OpenCV, computer vision, medical imaging, GANs, VAEs',
+  Backend: 'FastAPI, Pydantic, Django, Celery, gRPC, WebSockets, PostgreSQL, MongoDB, Qdrant, FAISS',
+  'Cloud and testing': 'Docker, Kubernetes, Helm, Google Cloud, AWS, Azure, OpenTelemetry, pytest, k6, Locust',
+  'Video and hardware': 'FFmpeg, SRT, H.264, H.265, Raspberry Pi, FPGA, Vivado',
+};
+
+const awards = [
+  { name: 'North Zone winner, DRDO DRUSE 2018', text: 'I led a team of six at the DRDO Robotics and Unmanned Systems Exposition, IIT Delhi, with TAUGV-CSR, a low-cost robot for collecting data remotely.' },
+  { name: 'Team leader, Team Robocon, BITS Pilani', text: 'May 2023 to December 2024. I led 15 people who designed and programmed an autonomous quadcopter for search and rescue.' },
+  { name: 'AI and machine learning certification', text: 'Defence Institute of Advanced Technology (DIAT), DRDO, November 2020.' },
+];
+
+const row = 'grid gap-x-14 gap-y-6 border-t py-12 sm:py-16 md:grid-cols-[1fr_2.4fr]';
+const heading = 'text-3xl font-bold tracking-tight';
+---
+
+<Base title="Profile" description="Abhishek Singh Thakur, AI engineer: work on LLM evaluation, guardrails and agents, open-source video libraries, skills and awards." overlap>
+  <PageHead title="Abhishek Singh Thakur" curve="jaw">
+    <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">
+      AI engineer. I test language models and AI agents and make them safer, and I maintain open-source video libraries.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="https://www.linkedin.com/in/abhishek-abhitronix/" class={buttonVariants({ size: 'lg' })}>Contact me on LinkedIn</a>
+      <a href="https://github.com/abhiTronix" class={buttonVariants({ size: 'lg', variant: 'secondary' })}>GitHub</a>
+    </div>
+  </PageHead>
+  <div class="wrap pt-4 [&>section:first-child]:border-t-0">
+    <section class={row} aria-labelledby="work">
+      <h2 id="work" class={heading}>Work</h2>
+      <ol class="grid gap-10">
+        {
+          work.map((job) => (
+            <li>
+              <h3 class="text-xl font-bold tracking-tight">{job.role}</h3>
+              <p class="mt-1 text-muted-foreground">{job.place}, {job.dates}</p>
+              {job.points.map((point) => <p class="mt-3 max-w-[64ch] text-pretty">{point}</p>)}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section class={row} aria-labelledby="open-source">
+      <h2 id="open-source" class={heading}>Open source</h2>
+      <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {
+          openSource.map((p) => (
+            <li>
+              <h3 class="text-xl font-bold tracking-tight"><a href={p.href} class="link">{p.name}</a></h3>
+              <p class="mt-2 text-pretty text-muted-foreground">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class={row} aria-labelledby="skills">
+      <h2 id="skills" class={heading}>Skills</h2>
+      <dl class="grid gap-x-8 gap-y-1 sm:grid-cols-[11rem_1fr] sm:gap-y-5">
+        {
+          Object.entries(skills).map(([name, list]) => (
+            <>
+              <dt class="font-bold">{name}</dt>
+              <dd class="max-w-[64ch] text-pretty text-muted-foreground max-sm:mb-4">{list}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+    <section class={row} aria-labelledby="education">
+      <h2 id="education" class={heading}>Education</h2>
+      <div>
+        <h3 class="text-xl font-bold tracking-tight">Master of Engineering in Software Systems</h3>
+        <p class="mt-1 text-muted-foreground">Birla Institute of Technology and Science (BITS), Pilani, 2022 to 2024</p>
+      </div>
+    </section>
+    <section class={row} aria-labelledby="awards">
+      <h2 id="awards" class={heading}>Awards and leadership</h2>
+      <ul class="grid gap-8">
+        {
+          awards.map((a) => (
+            <li>
+              <h3 class="text-xl font-bold tracking-tight">{a.name}</h3>
+              <p class="mt-2 max-w-[64ch] text-pretty text-muted-foreground">{a.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

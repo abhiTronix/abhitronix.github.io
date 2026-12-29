@@ -9,6 +9,7 @@ export const site = {
     { href: '/archive/', label: 'Blog' },
     { href: '/portfolio/', label: 'Projects' },
     { href: '/gallery/', label: 'Gallery' },
+    { href: '/profile/', label: 'Profile' },
     { href: '/about/', label: 'About' },
   ],
   social: [

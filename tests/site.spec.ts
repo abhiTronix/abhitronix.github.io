@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import liveAnchors from './live-anchors.json' with { type: 'json' };
 
 const posts = Object.keys(liveAnchors).filter((url) => /^\/\d{4}\//.test(url));
-const pages = ['/', '/archive/', '/portfolio/', '/gallery/', '/about/', '/404.html', ...posts];
+const pages = ['/', '/archive/', '/portfolio/', '/gallery/', '/profile/', '/about/', '/404.html', ...posts];
 
 /** Video players are other people's pages, and tests should not depend on the network. */
 const offline = (page: Page) => page.route(/youtube/, (route) => route.fulfill({ body: '', contentType: 'text/html' }));
@@ -46,7 +46,7 @@ test('every page works without scripts', async ({ browser }) => {
   await page.goto('/archive/');
   await expect(page.locator('[data-tags]')).toHaveCount(posts.length);
   await page.goto('/gallery/');
-  await expect(page.locator('.reel a[href] img')).toHaveCount(87);
+  await expect(page.locator('.reel a[href] img')).toHaveCount(101);
   await context.close();
 });
 
@@ -112,7 +112,7 @@ test('gallery videos play in place and stop when you move on', async ({ page }) 
   await videos.locator('.reel a').first().click();
   await expect(videos.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\//);
   await videos.getByRole('button', { name: 'Next video' }).click();
-  await expect(videos).toContainText('Video 2 of 17');
+  await expect(videos).toContainText('Video 2 of 31');
   await expect(videos.locator('iframe')).toHaveCount(0);
 });
 
