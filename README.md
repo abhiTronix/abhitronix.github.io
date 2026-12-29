@@ -1,56 +1,97 @@
+<div align="center">
+
+[![AbhiTronix Verse: open-source tools for machines that see](public/og.png)](https://abhitronix.github.io)
+
 # AbhiTronix Verse
 
-The source of [abhitronix.github.io](https://abhitronix.github.io): open-source projects, robotics posts and a gallery by [Abhishek Thakur](https://github.com/abhiTronix).
+Projects, robotics posts and a gallery by [Abhishek Thakur](https://github.com/abhiTronix), creator of [VidGear](https://github.com/abhiTronix/vidgear) and [DeFFcode](https://github.com/abhiTronix/deffcode).
 
 [![Deploy site](https://github.com/abhiTronix/abhitronix.github.io/actions/workflows/deploy_site.yml/badge.svg)](https://github.com/abhiTronix/abhitronix.github.io/actions/workflows/deploy_site.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com), and published as static files on GitHub Pages. The background of the home page is a [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system), computed live in your browser and drawn with WebGL.
+**[Visit the site](https://abhitronix.github.io)**
+
+</div>
+
+## What is on it
+
+- **Home:** pinned GitHub projects, download numbers and recent posts, over a [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system) that your browser computes live.
+- **Blog:** how a life-sized talking humanoid head was built, from the eyes to the jaw. Each post opens with a curve drawn from its own equation.
+- **Projects:** a timeline since 2017.
+- **Gallery:** 70 photos and 17 videos of the build.
+
+It works on phones and desktops, in dark and light, by keyboard, with reduced motion and without scripts.
 
 ## Run it
 
 You need Node.js 22.23.4 or newer.
 
 ```sh
+git clone https://github.com/abhiTronix/abhitronix.github.io.git
+cd abhitronix.github.io
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # checks types, then writes dist/
+npm run dev
 ```
 
-## Test it
+Then open http://localhost:4321.
 
-```sh
-npx playwright install chromium   # once
-npm run build && npm test
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts a local server that reloads as you edit |
+| `npm run build` | Checks types and writes the site to `dist/` |
+| `npm test` | Tests the built site in a real browser |
+| `npm run stats` | Refreshes pinned repositories, stars and downloads; needs a signed-in `gh` or `GITHUB_TOKEN` |
 
-The tests open every page on a phone and a desktop screen. They check old addresses and heading links, accessibility in both themes, widths from 320 to 1920 pixels, and use without scripts. The deploy workflow runs them first and publishes nothing if one fails.
-
-## Change it
+## Edit it
 
 | To change | Edit |
 |---|---|
-| A post | `src/content/blog/YYYY-MM-DD-name.md`; the file name sets the address |
+| Posts | `src/content/blog/YYYY-MM-DD-name.md` |
+| About page | `src/content/about.md` |
 | Projects timeline | `src/lib/projects.ts` |
-| Gallery | add `src/assets/gallery/71.webp` and a title in `src/data/gallery-images.json` |
+| Gallery | Add `src/assets/gallery/71.webp` and its title in `src/data/gallery-images.json` |
 | Menu and profile links | `src/lib/site.ts` |
-| Colours and type | `src/styles/global.css` |
-| Home page background | `src/scripts/attractor.ts` |
+| Colours, type and spacing | `src/styles/global.css` |
 
-Every post needs a `scene` in its front matter: the curve drawn in its header. The choices are in `src/lib/curves.ts`.
+A post's file name sets its address: `2026-01-31-my-post.md` becomes `/2026/01/31/my-post/`. It starts like this:
 
-`npm run stats` refreshes the pinned repositories, stars and download counts on the home page. The deploy workflow also does this every Monday. `node scripts/brand.mjs` redraws the logo files and the sharing picture.
+```yaml
+---
+title: "My post"
+subtitle: "One line about it"
+scene: eye # curve in the header: eye, sketch, brain, jaw, print or faces
+tags:
+  - Humanoid
+---
+```
 
-## Do not move these files
+Remove location data from photos before you add them. A test fails if any picture still carries camera metadata.
 
-The [VidGear](https://github.com/abhiTronix/vidgear) and [DeFFcode](https://github.com/abhiTronix/deffcode) projects load them from this site:
+## Test and deploy
 
-- `public/img/vidgear/orange_img.png` and `public/img/deffcode/orange_img.png`
+```sh
+npx playwright install chromium # first time only
+npm run build && npm test
+```
+
+The tests open every page on a phone and a desktop screen. They check old addresses and heading links, accessibility in both themes, widths from 320 to 1920 pixels, the animation controls, the gallery and use without scripts.
+
+Every push to `master` builds the site, runs the tests, and publishes to GitHub Pages only if they all pass. The same run happens every Monday to refresh the project numbers. Pull requests are tested but not published.
+
+## Files other projects depend on
+
+VidGear and DeFFcode load these from this site, so never move, rename or delete them:
+
+- `public/img/vidgear/orange_img.png`
+- `public/img/deffcode/orange_img.png`
 - everything in `public/html/`
 
-Their docs are published at `/vidgear/`, `/deffcode/` and `/fast-mcp-gears/` on the same domain, so this site must never use those paths.
+The docs of three projects share this domain at `/vidgear/`, `/deffcode/` and `/fast-mcp-gears/`. Do not add pages at those addresses.
+
+## Built with
+
+[Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) and WebGL. Fonts are [Host Grotesk](https://github.com/Element-Type/HostGrotesk) and [STIX Two Text](https://github.com/stipub/stixfonts), both under the SIL Open Font License 1.1. Icons are from [Lucide](https://lucide.dev), under the ISC License.
 
 ## License
 
-Code is under the [Apache License 2.0](LICENSE). Copyright 2018-2026 Abhishek Thakur.
-
-Fonts: [Host Grotesk](https://github.com/Element-Type/HostGrotesk) and [STIX Two Text](https://github.com/stipub/stixfonts), both under the SIL Open Font License 1.1. Icons: [Lucide](https://lucide.dev), ISC License.
+[Apache License 2.0](LICENSE). Copyright 2018-2026 Abhishek Thakur.
