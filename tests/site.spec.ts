@@ -156,9 +156,31 @@ test('the project notice stays closed once closed', async ({ page }) => {
     expect(covered, `covers text at ${width} by ${height}`).toBe(false);
   }
   await page.setViewportSize(size);
+  // Floats on wide screens, scrolls away on small ones
+  await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' }));
+  if (size.width >= 1024) await expect(notice).toBeInViewport({ ratio: 1 });
+  else await expect(notice).not.toBeInViewport();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await notice.getByRole('button', { name: 'Close this notice' }).click();
   await expect(notice).toBeHidden();
   await page.reload();
   await expect(page.locator('.hero')).toHaveClass(/no-gl/); // scripts have run
+  await expect(notice).toBeHidden();
+});
+
+test('opening the announced project or pressing Escape closes the notice', async ({ page }) => {
+  const notice = page.getByRole('complementary', { name: 'New project' });
+  await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null)); // drawing it is slow
+  await page.route('**/fast-mcp-gears/**', (route) => route.fulfill({ body: 'docs', contentType: 'text/html' }));
+  await page.goto('/');
+  await notice.getByRole('link').click();
+  await page.waitForURL('**/fast-mcp-gears/latest/');
+  await page.goto('/');
+  await expect(page.locator('.hero')).toHaveClass(/no-gl/); // scripts have run
+  await expect(notice).toBeHidden();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(notice).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(notice).toBeHidden();
 });
