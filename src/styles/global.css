@@ -86,6 +86,9 @@
   width: min(100% - 2.5rem, 74rem);
   margin-inline: auto;
 }
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
 @utility display {
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -146,6 +149,50 @@
 @keyframes header-fill {
   from {
     background: transparent;
+  }
+}
+
+/* Gallery reel: native sideways scrolling. Slides turn to face you as they reach the middle. */
+.reel {
+  --height: min(54svh, 36rem, 104vw);
+  position: relative;
+  display: flex;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 1rem 50vw;
+}
+.reel > li {
+  flex: none;
+  /* As tall as the reel, unless that makes it wider than the screen */
+  inline-size: min(84vw, 60rem, var(--height) * var(--ratio));
+  align-self: center;
+  scroll-snap-align: center;
+}
+@supports (animation-timeline: view()) {
+  .reel > li {
+    view-timeline: --slide inline;
+  }
+  .reel-card {
+    animation: turn linear both;
+  }
+  .reel > li > .reel-card {
+    animation-timeline: --slide;
+  }
+}
+@keyframes turn {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-12%) perspective(1400px) rotateY(-48deg) scale(0.74);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0) perspective(1400px) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translateX(12%) perspective(1400px) rotateY(48deg) scale(0.74);
   }
 }
 

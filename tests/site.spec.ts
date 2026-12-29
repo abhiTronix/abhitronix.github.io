@@ -46,7 +46,7 @@ test('every page works without scripts', async ({ browser }) => {
   await page.goto('/archive/');
   await expect(page.locator('[data-tags]')).toHaveCount(posts.length);
   await page.goto('/gallery/');
-  await expect(page.locator('main a img')).toHaveCount(87);
+  await expect(page.locator('.reel a[href] img')).toHaveCount(87);
   await context.close();
 });
 
@@ -84,24 +84,36 @@ test('blog topics filter, in any letter case, and survive going back', async ({ 
   await expect(shown).toHaveCount(posts.length);
 });
 
-test('gallery opens, steps through and closes by keyboard', async ({ page }) => {
-  await offline(page);
+test('gallery photos scroll, enlarge and close by keyboard', async ({ page }) => {
   await page.goto('/gallery/');
-  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-  const first = page.locator('main a:has(img)').first();
-  await first.focus();
+  const photos = page.getByRole('group', { name: 'Photos' });
+  await expect(photos).toHaveAttribute('data-ready');
+  await photos.locator('.reel a').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(photos).toContainText('Photo 2 of 70');
+  await expect(photos.locator('.reel a').nth(1)).toBeFocused();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('Photo 1 of 70');
-  await page.keyboard.press('ArrowRight');
   await expect(dialog).toContainText('Photo 2 of 70');
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('ArrowLeft');
-  await expect(dialog).toContainText('Video 17 of 17');
-  await expect(dialog.locator('iframe')).toHaveAttribute('src', /youtube-nocookie/);
+  await expect(dialog).toContainText('Photo 70 of 70');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(first).toBeFocused();
+  await expect(photos).toContainText('Photo 70 of 70');
+});
+
+test('gallery videos play in place and stop when you move on', async ({ page }) => {
+  await offline(page);
+  await page.goto('/gallery/');
+  const videos = page.getByRole('group', { name: 'Videos' });
+  await videos.scrollIntoViewIfNeeded();
+  await expect(videos).toHaveAttribute('data-ready');
+  await videos.locator('.reel a').first().click();
+  await expect(videos.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\//);
+  await videos.getByRole('button', { name: 'Next video' }).click();
+  await expect(videos).toContainText('Video 2 of 17');
+  await expect(videos.locator('iframe')).toHaveCount(0);
 });
 
 test('the theme choice is remembered', async ({ page }) => {

@@ -8,21 +8,26 @@ import videoList from '@/data/gallery-videos.json';
 import Base from '@/layouts/Base.astro';
 
 const files = import.meta.glob<{ default: ImageMetadata }>(['../assets/gallery/*.webp', '../assets/videos/*.jpg'], { eager: true });
-const thumb = async (src: ImageMetadata, height: number) => (await getImage({ src, width: 640, height, fit: 'cover', quality: 62 })).src;
+const small = async (src: ImageMetadata, width: number) => (await getImage({ src, width, height: 112, fit: 'cover', quality: 55 })).src;
+const large = async (options: { src: ImageMetadata; width?: number; height: number; fit?: 'cover' }) => {
+  const { src, attributes } = await getImage({ ...options, quality: 72 });
+  return { src, width: Number(attributes.width), height: Number(attributes.height) };
+};
 
 const photos: Item[] = await Promise.all(
   photoList.map(async ({ photo, title }) => {
     const src = files[`../assets/gallery/${photo}.webp`].default;
-    return { title, href: src.src, thumb: await thumb(src, 480) };
+    return { title, href: src.src, image: await large({ src, height: 1000 }), thumb: await small(src, 150) };
   }),
 );
 const videos: Item[] = await Promise.all(
-  videoList.map(async ({ id, title }) => ({
-    title,
-    video: id,
-    href: `https://www.youtube.com/watch?v=${id}`,
-    thumb: await thumb(files[`../assets/videos/${id}.jpg`].default, 360),
-  })),
+  videoList.map(async ({ id, title }) => {
+    const src = files[`../assets/videos/${id}.jpg`].default;
+    // Older uploads only have a small 4:3 still with black bars, which the crop removes
+    const width = Math.min(src.width, 1280);
+    const image = await large({ src, width, height: (width / 16) * 9, fit: 'cover' });
+    return { title, video: id, href: `https://www.youtube.com/watch?v=${id}`, image, thumb: await small(src, 200) };
+  }),
 );
 ---
 
@@ -32,5 +37,21 @@ const videos: Item[] = await Promise.all(
       Manav on the workbench: {photos.length} photos and <a class="link" href="#videos">{videos.length} videos</a> of a humanoid head being built.
     </p>
   </PageHead>
-  <div class="wrap pt-14"><Gallery client:load photos={photos} videos={videos} /></div>
+  <section class="glow pt-16" aria-labelledby="photos">
+    <h2 id="photos" class="display wrap mb-8 text-4xl sm:text-5xl">Photos</h2>
+    <Gallery client:load items={photos} kind="Photo" />
+  </section>
+  <section class="glow pt-24 sm:pt-32" aria-labelledby="videos">
+    <h2 id="videos" class="display wrap mb-8 text-4xl sm:text-5xl">Videos</h2>
+    <Gallery client:visible items={videos} kind="Video" />
+  </section>
 </Base>
+
+<style>
+  /* The attractor's two colours, faintly, behind each reel */
+  .glow {
+    background:
+      radial-gradient(ellipse 42rem 20rem at 22% 48%, color-mix(in oklab, var(--warm) 13%, transparent), transparent 70%),
+      radial-gradient(ellipse 42rem 20rem at 78% 48%, color-mix(in oklab, var(--cool) 13%, transparent), transparent 70%);
+  }
+</style>
