@@ -1,0 +1,6 @@
+# Reviewed findings from old history. All are public third-party demo keys, not ours.
+# NetEase comment widget key from the upstream Hux Blog theme (visible in page source by design)
+0c223759dbad0457c241d89e175dac6dd01d1651:_layouts/post.html:generic-api-key:115
+da72417c4b19faabe8a1c9e4528d993a7b3c54c8:_layouts/post.html:generic-api-key:222
+# Sample key shipped with the blueimp Gallery demo
+42362bc53d37d6de58356bf36e06d05ee88c6132:gallery/js/demo/demo.js:generic-api-key:23

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits that contain secrets. Install: https://github.com/gitleaks/gitleaks#installing
+command -v gitleaks >/dev/null || { echo "gitleaks is not installed; commit blocked." >&2; exit 1; }
+exec gitleaks git --pre-commit --staged --redact --no-banner
