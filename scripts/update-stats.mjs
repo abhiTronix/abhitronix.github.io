@@ -23,13 +23,10 @@ const { data, errors } = await get('https://api.github.com/graphql', {
 if (errors) throw new Error(JSON.stringify(errors));
 const pypi = async (name) => (await get(`https://pepy.tech/api/v2/projects/${name}`)).total_downloads;
 const today = new Date().toISOString().slice(0, 10);
-const sourceforge = async (name) =>
-  (await get(`https://sourceforge.net/projects/${name}/files/stats/json?start_date=2018-01-01&end_date=${today}`)).total;
 
 const downloads = {
   vidgear: await pypi('vidgear'),
   deffcode: await pypi('deffcode'),
-  'raspberry-pi-cross-compilers': await sourceforge('raspberry-pi-cross-compilers'),
 };
 const { pinnedItems, toolchains } = data.user;
 if (!pinnedItems.nodes.length || Object.values(downloads).some((n) => !(n > 0))) throw new Error('Incomplete data');

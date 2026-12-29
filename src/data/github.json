@@ -2,8 +2,7 @@
   "updated": "2026-12-29",
   "downloads": {
     "vidgear": 1128546,
-    "deffcode": 336658,
-    "raspberry-pi-cross-compilers": 116303
+    "deffcode": 336658
   },
   "toolchains": {
     "name": "raspberry-pi-cross-compilers",

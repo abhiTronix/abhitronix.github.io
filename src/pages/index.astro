@@ -148,14 +148,13 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
 
   <section class="wrap pt-28 sm:pt-40" aria-labelledby="record-title">
     <h2 id="record-title" class="sr-only">Achievements</h2>
-    <p class="record max-w-[24ch] text-[clamp(1.9rem,4.6vw,3.5rem)] leading-[1.18] font-semibold tracking-tight sm:max-w-none">
+    <p class="record max-w-[24ch] text-[clamp(1.5rem,3.1vw,2.4rem)] leading-[1.6] font-semibold tracking-tight sm:max-w-none">
       <span>VidGear has <b>{n(pin('vidgear').stargazerCount)} stars</b> on GitHub and <b>{n(downloads.vidgear)} downloads</b> from PyPI.</span>{' '}
       <span>DeFFcode adds <b>{n(downloads.deffcode)}</b> more.</span>{' '}
-      <span>The Raspberry Pi toolchains, with <b>{n(toolchains.stargazerCount)} stars</b>, were downloaded <b>{n(downloads['raspberry-pi-cross-compilers'])} times</b>.</span>{' '}
       <span>TAUGV-CSR, a ground robot that carries a crawling one, was <b>North Zone winner</b> at DRDO's DRUSE 2018.</span>
     </p>
     <p class="mt-8 max-w-[62ch] text-muted-foreground">
-      Counted by GitHub, PyPI and SourceForge on {formatDate(new Date(github.updated))}. Both libraries are archived on Zenodo, so you can cite them:{' '}
+      Counted by GitHub and PyPI on {formatDate(new Date(github.updated))}. Both libraries are archived on Zenodo, so you can cite them:{' '}
       <a class="link" href="https://doi.org/10.5281/zenodo.25457942">VidGear</a> and <a class="link" href="https://doi.org/10.5281/zenodo.25424721">DeFFcode</a>.
     </p>
   </section>
@@ -213,7 +212,9 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
     color: var(--muted-foreground);
   }
   .record b {
-    font-weight: inherit;
+    font-size: 1.6em;
+    font-weight: 800;
+    line-height: 1;
     color: var(--foreground);
   }
   @supports (animation-timeline: view()) {

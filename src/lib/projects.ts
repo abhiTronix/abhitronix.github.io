@@ -56,7 +56,7 @@ const projects: Project[] = [
   },
   {
     name: 'TAUGV-CSR',
-    date: '2018-06',
+    date: '2018-05',
     image: taugv,
     alt: 'The TAUGV-CSR ground vehicle',
     text: 'A Tactically Assisted Unmanned Ground Vehicle with a Crawling Surveillance Robot attached. It provides remote surveillance and can maneuver over varied terrain.',
@@ -66,7 +66,7 @@ const projects: Project[] = [
   },
   {
     name: 'Crawling Surveillance Robot',
-    date: '2018-06',
+    date: '2018-05',
     image: csr,
     alt: 'Four-legged, spider-like robot with a bright blue light, standing on a glass table',
     text: 'The spider-like, four-legged half of TAUGV-CSR. It rides docked on the ground vehicle, then walks off to crawl through small spaces such as ventilation shafts and pipes. Its camera sends live video back through the vehicle, and bright LEDs help it see at night.',
