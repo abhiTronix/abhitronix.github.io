@@ -1,0 +1,10 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getPosts } from '@/lib/posts';
+const posts = await getPosts();
+---
+
+<Base>
+  <h1>AbhiTronix Verse</h1>
+  <ul>{posts.map((p) => <li><a href={p.url}>{p.data.title}</a></li>)}</ul>
+</Base>

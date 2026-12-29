@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { formatDate, getPosts, tagUrl } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, subtitle, tags, description } = post.data;
+---
+
+<Base title={title} description={description ?? subtitle} article={{ date: post.date, tags }}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
+      <p><time datetime={post.date.toISOString()}>{formatDate(post.date)}</time> · {post.minutes} min read</p>
+      <ul>{tags.map((tag) => <li><a href={tagUrl(tag)}>{tag}</a></li>)}</ul>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <nav aria-label="More posts">
+    {older && <a href={older.url} rel="prev">{older.data.title}</a>}
+    {newer && <a href={newer.url} rel="next">{newer.data.title}</a>}
+  </nav>
+</Base>
