@@ -44,7 +44,7 @@ const projects: Project[] = [
     date: '2018-06',
     image: csr,
     alt: 'Four-legged, spider-like robot with a bright blue light, standing on a glass table',
-    text: 'The spider-like, four-legged half of TAUGV-CSR. It rides docked on the ground vehicle, then walks off to crawl through small spaces such as ventilation shafts and pipes. A camera and bright LEDs send live video back through the vehicle.',
+    text: 'The spider-like, four-legged half of TAUGV-CSR. It rides docked on the ground vehicle, then walks off to crawl through small spaces such as ventilation shafts and pipes. Its camera sends live video back through the vehicle, and bright LEDs help it see at night.',
     skills: ['Robotics', 'Embedded Systems'],
     link: { href: 'https://sites.google.com/view/taugv-csr/home', label: 'Overview' },
   },
