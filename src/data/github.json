@@ -1,0 +1,100 @@
+{
+  "updated": "2026-12-29",
+  "downloads": {
+    "vidgear": 1128546,
+    "deffcode": 336658,
+    "raspberry-pi-cross-compilers": 116303
+  },
+  "toolchains": {
+    "name": "raspberry-pi-cross-compilers",
+    "description": "Latest GCC Cross Compiler & Native (ARM & ARM64) CI generated precompiled standalone toolchains for all Raspberry Pis. 🍇",
+    "url": "https://github.com/abhiTronix/raspberry-pi-cross-compilers",
+    "homepageUrl": "https://sourceforge.net/projects/raspberry-pi-cross-compilers",
+    "stargazerCount": 672,
+    "forkCount": 111,
+    "createdAt": "2018-09-02T10:08:23Z",
+    "primaryLanguage": {
+      "name": "Shell"
+    },
+    "licenseInfo": {
+      "spdxId": "GPL-3.0"
+    }
+  },
+  "pinned": [
+    {
+      "name": "fast-mcp-gears",
+      "description": "Video tools for AI agents. Watch, edit, package and stream video from any Model Context Protocol (MCP) client. Fast, local, no cloud.",
+      "url": "https://github.com/abhiTronix/fast-mcp-gears",
+      "homepageUrl": "https://abhitronix.github.io/fast-mcp-gears/",
+      "stargazerCount": 4,
+      "forkCount": 0,
+      "createdAt": "2026-11-06T09:56:23Z",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "licenseInfo": {
+        "spdxId": "Apache-2.0"
+      }
+    },
+    {
+      "name": "vidgear",
+      "description": "A High-performance cross-platform Video Processing Python framework powerpacked with unique trailblazing features :fire:",
+      "url": "https://github.com/abhiTronix/vidgear",
+      "homepageUrl": "https://abhitronix.github.io/vidgear",
+      "stargazerCount": 3747,
+      "forkCount": 286,
+      "createdAt": "2019-03-17T02:42:42Z",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "licenseInfo": {
+        "spdxId": "Apache-2.0"
+      }
+    },
+    {
+      "name": "deffcode",
+      "description": "A cross-platform High-performance FFmpeg based Real-time Video Frames Decoder in Pure Python 🎞️⚡",
+      "url": "https://github.com/abhiTronix/deffcode",
+      "homepageUrl": "https://abhitronix.github.io/deffcode",
+      "stargazerCount": 223,
+      "forkCount": 7,
+      "createdAt": "2022-03-07T07:14:21Z",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "licenseInfo": {
+        "spdxId": "Apache-2.0"
+      }
+    },
+    {
+      "name": "azure_video_downloader",
+      "description": "Easily download videos from Azure Media Services with Python on any platform.  ⚡️",
+      "url": "https://github.com/abhiTronix/azure_video_downloader",
+      "homepageUrl": "",
+      "stargazerCount": 20,
+      "forkCount": 2,
+      "createdAt": "2020-09-15T06:56:43Z",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "licenseInfo": {
+        "spdxId": "GPL-3.0"
+      }
+    },
+    {
+      "name": "Orthotile",
+      "description": "A python library for manipulating high-res Orthomosaic TIFF image for Computer Vision tasks.",
+      "url": "https://github.com/abhiTronix/Orthotile",
+      "homepageUrl": "",
+      "stargazerCount": 0,
+      "forkCount": 0,
+      "createdAt": "2023-05-15T06:17:34Z",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "licenseInfo": {
+        "spdxId": "Apache-2.0"
+      }
+    }
+  ]
+}
