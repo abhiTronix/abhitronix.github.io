@@ -19,6 +19,7 @@ export const site = {
     text: 'Let your AI agent watch, edit and stream video.',
     href: 'https://abhitronix.github.io/fast-mcp-gears/latest/',
   },
+  sponsor: 'https://github.com/sponsors/abhiTronix',
   social: [
     { href: 'https://github.com/abhiTronix', label: 'GitHub' },
     { href: 'https://www.linkedin.com/in/abhishek-abhitronix/', label: 'LinkedIn' },

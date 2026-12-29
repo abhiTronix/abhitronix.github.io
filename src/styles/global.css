@@ -154,6 +154,21 @@
   }
 }
 
+/* Solid, so the line art behind the header stays out of the label */
+.sponsor {
+  border-color: color-mix(in oklab, var(--warm) 40%, var(--background));
+  background: color-mix(in oklab, var(--warm) 12%, var(--background));
+}
+.sponsor:hover {
+  background: color-mix(in oklab, var(--warm) 20%, var(--background));
+}
+/* Plain amber is too faint on its own tint in the light theme */
+.sponsor,
+.sponsor:hover,
+.notice .text-warm {
+  color: color-mix(in oklab, var(--warm), var(--foreground) 30%);
+}
+
 /* Clear over the top of the page, solid once it has scrolled */
 .site-header {
   background: var(--background);

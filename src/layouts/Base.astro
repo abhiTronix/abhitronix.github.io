@@ -1,10 +1,11 @@
 ---
 import { createHash } from 'node:crypto';
 import { Font } from 'astro:assets';
-import { ArrowRight, ArrowUpRight, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Heart, Moon, Sun, X } from 'lucide-react';
 import Logo from '@/components/Logo.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { site } from '@/lib/site';
+import { cn } from '@/lib/utils';
 import '@/styles/global.css';
 
 interface Props {
@@ -79,8 +80,9 @@ const jsonLd = article && {
       </div>
     </aside>
     <header class="site-header sticky -top-13 z-20 border-b">
-      <div class="wrap flex h-13 items-center gap-3">
+      <div class="wrap flex h-13 items-center gap-1 sm:gap-3">
         <a href="/" class="mr-auto flex items-center gap-2.5 text-lg font-bold tracking-tight"><Logo class="size-7" />{site.title}</a>
+        <a href={site.sponsor} aria-label="Sponsor me on GitHub" class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'sponsor sm:w-auto sm:gap-2 sm:px-4 sm:text-base')}><Heart className="fill-current" aria-hidden /><span class="max-sm:hidden">Sponsor</span></a>
         <button type="button" data-theme-toggle aria-label="Switch between dark and light" class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
           <Sun className="hidden dark:block" aria-hidden />
           <Moon className="dark:hidden" aria-hidden />
