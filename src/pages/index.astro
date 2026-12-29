@@ -1,7 +1,8 @@
 ---
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Pause, Play, Star } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Pause, Play, Star, X } from 'lucide-react';
 import { Image } from 'astro:assets';
 import sharp from 'sharp';
+import gears from '@/assets/fast-mcp-gears-icon.webp';
 import manav from '@/assets/gallery/22.webp';
 import Curve from '@/components/Curve.astro';
 import { buttonVariants } from '@/components/ui/button';
@@ -84,6 +85,21 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
         </button>
       </div>
     </div>
+    {/* In the hero, not over the page: ignoring it means scrolling on. Shown by the script below. */}
+    <aside
+      data-promo
+      hidden
+      aria-label="New project"
+      class="absolute inset-x-5 top-29 flex animate-in items-start gap-4 rounded-xl border bg-card p-4 pr-13 delay-1000 duration-700 ease-out fill-mode-both fade-in-0 slide-in-from-bottom-6 motion-reduce:animate-none max-sm:gap-3 max-sm:[@media(max-height:39.9rem)]:hidden sm:max-lg:[@media(max-height:47.9rem)]:hidden sm:right-auto sm:w-96 lg:top-auto lg:right-[max(1.25rem,calc(50%-37rem))] lg:bottom-24 lg:left-auto"
+    >
+      <Image src={gears} alt="" width={48} height={48} class="size-10 shrink-0 rounded-lg sm:size-12" />
+      <div>
+        <p class="font-bold tracking-tight">New: Fast MCP Gears</p>
+        <p class="mt-1 text-sm text-pretty text-muted-foreground">Let your AI agent watch, edit and stream video. <span class="max-sm:hidden">Works with Claude Code, Codex and Cursor.</span></p>
+        <a href="https://abhitronix.github.io/fast-mcp-gears/latest/" class="link mt-2 inline-flex min-h-6 items-center gap-1 text-sm font-medium">Try it<span class="sr-only">: Fast MCP Gears</span><ArrowRight className="size-3.5" aria-hidden /></a>
+      </div>
+      <button type="button" aria-label="Close this notice" class={`absolute top-1.5 right-1.5 ${buttonVariants({ variant: 'ghost', size: 'icon-lg' })}`}><X aria-hidden /></button>
+    </aside>
     <noscript><style>.hero { background-image: var(--still) !important; }</style></noscript>
   </section>
 
@@ -270,6 +286,21 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
   import { start } from '@/scripts/attractor';
 
   start(document.querySelector<HTMLElement>('[data-attractor]')!);
+
+  // Change the key to announce something else to people who closed this one
+  const promo = document.querySelector<HTMLElement>('[data-promo]')!;
+  const key = 'closed:fast-mcp-gears';
+  try {
+    promo.hidden = localStorage.getItem(key) !== null;
+  } catch {
+    promo.hidden = false;
+  }
+  promo.querySelector('button')!.addEventListener('click', () => {
+    promo.hidden = true;
+    try {
+      localStorage.setItem(key, '1');
+    } catch {}
+  });
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     button.hidden = false;
