@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import csr from '@/assets/portfolio/csr.jpg';
 import gcc from '@/assets/portfolio/gcc.webp';
 import kropit from '@/assets/portfolio/kropit.webp';
 import manav from '@/assets/portfolio/manav.jpg';
@@ -36,6 +37,15 @@ const projects: Project[] = [
     alt: 'The TAUGV-CSR ground vehicle',
     text: 'A Tactically Assisted Unmanned Ground Vehicle with a Crawling Surveillance Robot attached. It provides remote surveillance and can maneuver over varied terrain.',
     skills: ['Robotics (ROS)', 'Computer Vision', 'Machine Learning', 'Embedded Systems'],
+    link: { href: 'https://sites.google.com/view/taugv-csr/home', label: 'Overview' },
+  },
+  {
+    name: 'Crawling Surveillance Robot',
+    date: '2018-06',
+    image: csr,
+    alt: 'Four-legged, spider-like robot with a bright blue light, standing on a glass table',
+    text: 'The spider-like, four-legged half of TAUGV-CSR. It rides docked on the ground vehicle, then walks off to crawl through small spaces such as ventilation shafts and pipes. A camera and bright LEDs send live video back through the vehicle.',
+    skills: ['Robotics', 'Embedded Systems'],
     link: { href: 'https://sites.google.com/view/taugv-csr/home', label: 'Overview' },
   },
   {
