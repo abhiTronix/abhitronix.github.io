@@ -8,8 +8,12 @@
     "title": "Manav Humanoid - Shortest Path Finder Algorithm Test"
   },
   {
-    "id": "HBxyQU-c62o",
+    "id": "kYsCkaqmI9Q",
     "title": "Real-Time Pupil Detection and Tracking"
+  },
+  {
+    "id": "wgVeM3GqzcQ",
+    "title": "Rotation Invariant Occluded Face Detector & Tracker with OpenCV"
   },
   {
     "id": "9kXjFBk_x84",
@@ -30,6 +34,10 @@
   {
     "id": "HTxZ2Rk8wgM",
     "title": "Advanced Robotics Eyes Articulate Mechanism (AEAM): [Part-4]"
+  },
+  {
+    "id": "FyNjgrp0yKo",
+    "title": "Advanced Robotics Eyes Articulate Mechanism (AEAM): [Part-5]"
   },
   {
     "id": "lLuQhXBtS7w",
@@ -66,5 +74,53 @@
   {
     "id": "UWUayEP_caQ",
     "title": "Manav Humanoid Active Ball Tracking [Testing Phase-1]"
+  },
+  {
+    "id": "D1S95Hgy8s8",
+    "title": "Autonomous Drone Precision Landing [Raspberry Pi Camera Footage]"
+  },
+  {
+    "id": "121-sjlRRp0",
+    "title": "Autonomous Drone - Takeoff and Target Land [Part-1]"
+  },
+  {
+    "id": "iaqqzfCe_1U",
+    "title": "Autonomous Drone - Takeoff and Target Land [Part-2]"
+  },
+  {
+    "id": "JErJY6VNUyk",
+    "title": "Autonomous Drone - Takeoff and Land"
+  },
+  {
+    "id": "oL8nduz24QU",
+    "title": "Autonomous Drone Self-Landing Test"
+  },
+  {
+    "id": "0HQ8HY6A9i0",
+    "title": "Drone Test Flight - December 2018"
+  },
+  {
+    "id": "Mn4MLJAsnxA",
+    "title": "Self-Designed Intelligent 360° Radar System - Arduino + Processing"
+  },
+  {
+    "id": "FojBsEd6dJY",
+    "title": "Self-Designed Hybrid Arduino Pulley Prototype [Fully Working]"
+  },
+  {
+    "id": "1H0SXlcJz-w",
+    "title": "Hybrid Arduino Pulley Mechanism [Demo]"
+  },
+  {
+    "id": "JfbYQujKexA",
+    "title": "Matson AI - Real-Time Object Detection & Classification on Raspberry Pi"
+  },
+  {
+    "id": "HBxyQU-c62o",
+    "title": "Live! Raspberry Pi OpenCV & Dlib Multi-Snapchat Filters"
+  },
+  {
+    "id": "hplt2PXZnzs",
+    "title": "KropiT - AI-Powered Face Cropper"
   }
 ]

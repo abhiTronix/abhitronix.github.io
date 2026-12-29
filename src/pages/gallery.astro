@@ -31,10 +31,10 @@ const videos: Item[] = await Promise.all(
 );
 ---
 
-<Base title="Gallery" description="Photos and videos of Manav, a life-sized 3D printed humanoid, while it was being built." overlap>
+<Base title="Gallery" description="Photos of Manav, a life-sized 3D printed humanoid, being built, and videos of my robots, drones and vision projects." overlap>
   <PageHead title="Gallery" curve="eye">
     <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">
-      Manav on the workbench: {photos.length} photos and <a class="link" href="#videos">{videos.length} videos</a> of a humanoid head being built.
+      {photos.length} photos of Manav, a humanoid head, being built, and <a class="link" href="#videos">{videos.length} videos</a> of my robots, drones and vision projects.
     </p>
   </PageHead>
   <section class="glow pt-16" aria-labelledby="photos">
