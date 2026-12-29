@@ -20,7 +20,7 @@ Update: 12 November 2018
 In continuation of my previous post of developing a unique Robotic Advanced Eyes Articulate Mechanism, a hybrid design that can somewhat mimic the natural movement of human eyes, today I'm going to talk about more modifications
 made to the original design on the way to come up with a final robust design. So let's get to it without wasting time!
 
-# My Thoughts:
+## My Thoughts:
 ![](/img/in-post/manav/AEAM-2-1.jpeg)
 > "Do you wonder, How do robots “see”, respond to and learn from their interactions with the world around them?"  
 
@@ -30,7 +30,7 @@ So, we will be utilizing dlib, [**OpenCV**](https://github.com/abhiTronix/OpenCV
  
 ---
 
-# Deep Vision integration:
+## Deep Vision integration:
 
 > “AI winters were not due to imagination traps, but due to lack of imaginations. Imaginations bring order out of chaos. Deep learning with deep imagination is the road map to AI springs and AI autumns.” ― Amit Ray
 
@@ -80,7 +80,7 @@ From this video, we can observe that:
 
 ---
 
-# Reworked Field of View(FoV):
+## Reworked Field of View(FoV):
 In the initial approach (as discussed above), I narrowed the Field of View (FoV) of AEAM to limit diverse kinematic distortions caused by false-positive results in the low-quality video received from [**FPV Cameras**](https://www.getfpv.com/fpv/cameras.html). It was a temporary but not practical solution to this problem. So I ran a number of experiments and came up with the following solutions:
 * **Switching to a more robust color space:** Since I'm using color segmentation to detect the object, the color space is highly affected by the effect of different lighting conditions. So in accordance with various external lighting conditions, I have to decide on a robust color detection system for my humanoid. More detailed information on this topic can be found [*here*](https://www.learnopencv.com/color-spaces-in-opencv-cpp-python/).
 * **Slowing Rough Swift Servo Motions:** To minimize distortion due to jitteriness caused by sudden servo motion, I replaced my kinematic motion values with a set of precisely calculated ones (by trial-and-error experiments), so that the servos can rotate precisely and with minimal speed. It is now able to compensate for any rough X-Y translations into a rather smoother camera translation without blurring out or losing targets, thus minimizing the false-positive results. 

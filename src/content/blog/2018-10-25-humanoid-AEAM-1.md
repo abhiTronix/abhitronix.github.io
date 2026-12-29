@@ -16,7 +16,7 @@ Update: 25 October 2018
 Today, I'm going to share my journey of developing a unique Robotic Advanced Eyes Articulate Mechanism, a hybrid design that can somewhat mimic the natural movement of Human eyes. I divided this post into multiple parts to
 explain briefly the various stages of its development. So let's get to it!
 
-# My Thoughts:
+## My Thoughts:
 
 ![](/img/in-post/manav/AEAM-1.jpg)
 
@@ -28,7 +28,7 @@ Can you imagine the resolution of a human eye? Maybe not, but here it is, accord
 
 Isn't that amazing! 
 
-# Designing:
+## Designing:
 
 > "We're fascinated with robots because they are reflections of ourselves." - Ken Goldberg
 

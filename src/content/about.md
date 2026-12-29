@@ -4,7 +4,7 @@ I'm **Abhishek Singh Thakur** a.k.a. *@abhiTronix*, a visionary engineer, develo
 - [Manav - A Life-Sized Humanoid](https://abhitronix.github.io/archive/?tag=Humanoid) Nov 2018 – Present
 - [Tactically Assisted Unmanned Ground Vehicle with Crawling Surveillance Robot](https://sites.google.com/view/taugv-csr/home) Dec 2017 – May 2018
 
-##### Github and Other Projects  
+## Github and Other Projects  
 
 - [OpenCV_Raspberry_pi_TBB](https://github.com/abhiTronix/OpenCV_Raspberry_pi_TBB) Dec 2017 – Present
 - [vidgear](https://github.com/abhiTronix/vidgear) March 2019 – Present

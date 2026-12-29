@@ -35,6 +35,8 @@ The camera module is high spec and much better quality than a basic USB webcam. 
 
 Below you can see a full breakdown of the resolutions and attributes that this camera supports at various sensor modes:
 
+<div class="overflow-x-auto" role="region" aria-label="Camera modes" tabindex="0">
+
 | Mode | Resolution | Aspect Ratio | Framerate | FoV | Binning|
 |------|------------|--------|-------|-----------|-----|
 | 1 | 1920x1080 | 16:9 | 1 - 30 | Partial | None|
@@ -44,6 +46,8 @@ Below you can see a full breakdown of the resolutions and attributes that this c
 | 5 |1296x730 | 16:9 | 1 - 49 | Full | 2x2 |
 | 6 |640x480 | 4:3 | 42 - 60 | Full | 4x4 |
 | 7 |640x480 | 4:3 | 60 - 90 | Full | 4x4 |
+
+</div>
 
 **Note:** It is important to note that the above are not the only resolutions available when taking pictures on the Raspberry Pi - they are a set of resolutions the sensor can directly output to the Pi's GPU. The VideoCore IV GPU ISP (Image Sensor Pipeline) itself is then able to resize to the desired resolution.
 

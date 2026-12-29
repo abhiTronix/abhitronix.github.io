@@ -18,7 +18,7 @@ Update: 23 December 2018
 
 This is an introductory post and you will learn how I re-implemented my *[Matson](https://abhitronix.github.io/2018/12/20/humanoid-Brain-3/#matson-the-talking-ai) AI* and transformed it into *Manav - A Humanoid AI*.
 
-# Initial Thoughts:
+## Initial Thoughts:
 
 ![](/img/in-post/manav/brain-4-1.jpg)
 
@@ -34,7 +34,7 @@ In my previous post, I briefly explained [*Matson*](https://abhitronix.github.io
 
 Also, the original implementation of [*Matson*](https://abhitronix.github.io/2018/12/20/humanoid-Brain-3/#matson-the-talking-ai) AI was in Python 2, and Python 2.7 will not be maintained past 2020. Therefore I decided to port my algorithms to Python 3 to maintain future compatibility. More information [here](https://pythonclock.org/).
 
-# Manav: A Humanoid AI
+## Manav: A Humanoid AI
 Manav translates *"Human"* in the Hindi language. *Manav is a hybrid Control System interface wrapper around [Matson](https://abhitronix.github.io/2018/12/20/humanoid-Brain-3/#matson-the-talking-ai) AI that acts between Robotic Hardware and Artificial Intelligence algorithms. It controls the Humanoid's parts: processing, integrating, and coordinating the information it receives from the sensors, making decisions, sending commands to the rest of the body parts and receiving feedback, thereby mimicking the functioning of the real human brain.* 
 
 ### Control System Flow:  
@@ -56,7 +56,7 @@ Here are a few initial Manav - user interactions, showcasing its *Speech Recogni
 ### Migration to Python3:
 [Matson](https://abhitronix.github.io/2018/12/20/humanoid-Brain-3/#matson-the-talking-ai) AI was initially written in Python 2.7, but Python 2.7 will not be maintained past 2020. Therefore I decided to port my algorithms to Python 3 to maintain future compatibility in our Manav AI. But it takes large-scale modifications to the source code & must be done without breaking the binaries, which is a very tiring task in itself. Luckily, I came across [**Naomi Project**](https://github.com/NaomiProject/Naomi), the latest fork of [*Jasper Project*](https://jasperproject.github.io/#about), which is already ported to Python 3 and currently being developed. This made the conversion way simpler, so huge thanks to the devs of this project.
 
-# Conclusion:
+## Conclusion:
 Hence, through this post, we briefly explained *what Manav is and how it can mimic the functioning of a real human brain*, thereby making it ideal as our Humanoid brain. The upcoming post will showcase the physical interaction of Manav with Humanoid parts/sensors in real-time, so Stay tuned for more. 
 
 ---

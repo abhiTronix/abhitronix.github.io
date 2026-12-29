@@ -14,7 +14,7 @@ Update: 14 December 2018
 
 Today, I'm going to briefly discuss and solve one common confusion in Artificial Intelligence: *"Can the terms 'Artificial Intelligence', 'Machine Learning' and 'Deep Learning' be used interchangeably? Are these terms similar, related or totally different?"* Let's find out!
 
-# Artificial Intelligence (AI) vs. Machine Learning (ML) vs. Deep Learning (DL): 
+## Artificial Intelligence (AI) vs. Machine Learning (ML) vs. Deep Learning (DL): 
 
 
 ### Artificial Intelligence (AI):
@@ -72,7 +72,7 @@ Deep learning is a subset of machine learning. Usually, when people use the term
 
 Neural Nets with many layers pass input data (features) through more mathematical operations than nets with few layers, and are therefore more computationally intensive to train. *Computational intensity is one of the hallmarks of deep learning, and it is one reason why GPUs are in demand to train deep-learning models.*
 
-# Conclusion:
+## Conclusion:
 ![](/img/in-post/manav/brain-2-9.jpg)
 
 Well, from the above discussion, it turns out that deep learning is a subset of machine learning, and machine learning is a subset of AI, which is an umbrella term for any computer program that does something smart. In other words, all machine learning is AI, but not all AI is machine learning, and so forth.

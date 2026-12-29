@@ -19,7 +19,7 @@ Update: 10 October 2018
 
 Today, I'm starting my long-awaited project "A Human-Sized Artificially Intelligent Humanoid". Since childhood, I have been fascinated with the use of unmanned war robots in video games and their colossal power inspired me to create something similar. The purpose of this project is to develop a human-like robot which combines the best of both, i.e. a human’s intelligence and a machine’s immortality, in one domain. So, let's do it!
   
-# My Roadmap:
+## My Roadmap:
 
 The pages of science fiction are filled with intelligent machines. Some are robots with human-like appearances and others are disembodied computer programs. Some are friendly; some are hostile. Many of these machines have worked their way into popular culture. While their appearances may differ, they invariably exhibit what we would call "intelligent" behavior.
 

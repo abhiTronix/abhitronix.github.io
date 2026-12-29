@@ -17,7 +17,7 @@ Update: 04 January 2019
 
 For the past few days, I was struggling with my articulated jaw mechanism. After experiments, I discovered that even after several code tweaks in Manav AI's speech synthesis algorithms, it failed to achieve real-time performance due to the inherent delay within *Serial UART communication between Raspberry Pi and Arduino, also known as* **Serial Latency**, *leading to extra overhead in program execution*. Since I was struggling on the software side, I decided to start experimenting at the hardware end. Therefore, applying my past knowledge of Digital Signal Processing and Electronics, I successfully developed the **Amplitude Manipulated Articulate Jaw Mechanism** (*a.k.a.* AMAJM), an advanced articulated mechanism that can somewhat mimic the natural movement of a human mouth, with the help of movement triggered by the Amplitude of the input audio signal. I divided this post into multiple parts to briefly discuss the various stages of its development and challenges involved. So let's get to it!
 
-# Arduino-Pi Serial Latency: 
+## Arduino-Pi Serial Latency: 
 ![](/img/in-post/amajm/amajm-1-9.jpg)
 A UART (Universal Asynchronous Receiver/Transmitter) is the device which ultimately controls the receive and transmit (read and write) operations performed by a given serial port. In particular, UARTs have dedicated memory in the form of a FIFO structure (first in first out - a queue structure) for each of the receive and transmit operations. 
 
@@ -33,7 +33,7 @@ For example, if you set the receive buffer to 1, the UART will interrupt the pro
 
 In my case, the buffer size is only 64 bytes (Arduino Uno). USB transfers are handled at a low level with high priority on the Raspberry Pi. Also, there is some latency at the Raspberry Pi end, plus I was sending approx. 150+ bytes of data per second. There is no way that Python will be able to keep up with that. This results in poor overall performance.
 
-# Amplitude Manipulated Articulate Jaw Mechanism(AMAJM):
+## Amplitude Manipulated Articulate Jaw Mechanism(AMAJM):
 > "Any sufficiently advanced technology is indistinguishable from magic." - Arthur C. Clarke
 
 I designed AMAJM, an advanced articulated mechanism that can somewhat mimic the natural movement of a human mouth, with the help of movement triggered by the Amplitude of the input audio signal.

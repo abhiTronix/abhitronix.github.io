@@ -19,10 +19,10 @@ Update: 31 August 2018
 
 ![](/img/in-post/picit/picit_1.jpg)
 
-# Overview:
+## Overview:
 PiciT comprises a smart UI powered by Deep Learning & Vision AI algorithms that dig into a terabyte of data pixels and come out with aligned and cropped faces from the given image in no time. This app’s AI can detect, align, crop and compress single/multiple faces with the click of a button. In addition to this, it’s packed with a powerful, easy-to-use built-in camera and an avant-garde manual image cropping tool to achieve the desired dimensions and refine images. The app has an enormous number of possible uses, such as building passport-size photos and profile pictures, image compression, face profiling and so on.
 
-# What makes PiciT so special?
+## What makes PiciT so special?
 - Simple push-button AI Enabler – no hotchpotch
 - Simple, easy, beautifully designed User Interface!
 - Powerful Multi-Threaded (GPU+CPU) enhanced AI!
@@ -34,7 +34,7 @@ PiciT comprises a smart UI powered by Deep Learning & Vision AI algorithms that 
 *So forget old boring cropping apps and just PiciT!*
 
 ### Try it out Yourself?
-<a href="https://play.google.com/store/apps/details?id=com.abhitronix.app.picitz&hl=en" target="_blank"><img src="/img/in-post/picit/picit_2.png"  width="250" height="100" border="10" /></a>
+<a href="https://play.google.com/store/apps/details?id=com.abhitronix.app.picitz&hl=en" target="_blank"><img src="/img/in-post/picit/picit_2.png"  width="250" height="100" alt="Get PiciT on Google Play" /></a>
 
 ### Update v0.15.0 (31 August 2018)
 - Final Beta rollout
