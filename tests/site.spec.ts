@@ -122,3 +122,17 @@ test('the theme choice is remembered', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveClass('dark');
 });
+
+test('visits can be counted on the live address', async ({ page, baseURL }) => {
+  // The local build under the live host name. Nothing reaches Google.
+  await page.route('https://abhitronix.github.io/**', async (route) => {
+    const response = await page.request.get(baseURL + new URL(route.request().url()).pathname);
+    await route.fulfill({ response });
+  });
+  await page.route(/googletagmanager|google-analytics|analytics\.google/, (route) => route.fulfill({ body: '', contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
+  const loaded = page.waitForRequest(/googletagmanager\.com\/gtag\/js\?id=G-XMZCQ3KBNJ/);
+  await page.goto('https://abhitronix.github.io/about/');
+  await loaded;
+  for (const host of ['analytics.google.com', 'www.google-analytics.com', 'region1.google-analytics.com'])
+    expect(await page.evaluate((h) => fetch(`https://${h}/g/collect`, { method: 'POST' }).then((r) => r.ok, () => false), host), host).toBe(true);
+});

@@ -9,7 +9,8 @@ if (location.hostname === new URL(import.meta.env.SITE).hostname) {
     w.dataLayer.push(arguments);
   };
   gtag('js', new Date());
-  gtag('config', site.analyticsId);
+  // Visit counts only. The content security policy also blocks Google's ad domains.
+  gtag('config', site.analyticsId, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`;
