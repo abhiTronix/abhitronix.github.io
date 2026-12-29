@@ -165,3 +165,7 @@ vite.config.ts.timestamp-*
 .claude/
 .claude-docs/
 skills-lock.json
+
+# Playwright
+test-results/
+playwright-report/
