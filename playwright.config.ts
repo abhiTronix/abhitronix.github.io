@@ -3,6 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
+  // GitHub's machines draw WebGL and photos on the processor, and can stall for seconds
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   workers: process.env.CI ? 2 : 6,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
