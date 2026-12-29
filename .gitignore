@@ -157,4 +157,7 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 # claude
-.claude-docs
+.agents/
+.claude/
+.claude-docs/
+skills-lock.json
