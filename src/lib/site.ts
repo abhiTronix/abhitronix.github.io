@@ -6,14 +6,14 @@ export const site = {
   analyticsId: 'G-XMZCQ3KBNJ',
   nav: [
     { href: '/', label: 'Home' },
-    { href: '/archive/', label: 'Posts' },
+    { href: '/archive/', label: 'Blog' },
     { href: '/portfolio/', label: 'Projects' },
     { href: '/gallery/', label: 'Gallery' },
     { href: '/about/', label: 'About' },
   ],
   social: [
     { href: 'https://github.com/abhiTronix', label: 'GitHub' },
-    { href: 'https://www.linkedin.com/in/abhishek-singh-thakur-a37845a5', label: 'LinkedIn' },
+    { href: 'https://www.linkedin.com/in/abhishek-abhitronix/', label: 'LinkedIn' },
     { href: 'https://x.com/abhi_una12', label: 'X' },
     { href: 'https://www.youtube.com/channel/UCMxi5VL7qjyRK3mmeNbIggA', label: 'YouTube' },
     { href: '/feed.xml', label: 'RSS' },
