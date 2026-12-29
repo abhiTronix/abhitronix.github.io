@@ -9,5 +9,5 @@ I'm **Abhishek Singh Thakur** a.k.a. *@abhiTronix*, a visionary engineer, develo
 - [OpenCV_Raspberry_pi_TBB](https://github.com/abhiTronix/OpenCV_Raspberry_pi_TBB) Dec 2017 – Present
 - [vidgear](https://github.com/abhiTronix/vidgear) March 2019 – Present
 - [raspberry-pi-cross-compilers](https://github.com/abhiTronix/raspberry-pi-cross-compilers) Sept 2018 – Present
-- [PiciT: Powerful Vision AI based Image Manipulation Android Tool](https://picitpro.wordpress.com/) Aug 2018 – Present
+- [KropiT: AI-powered face cropper](https://kropit.wordpress.com/) Aug 2018 – Present
 - [Matson AI](https://sites.google.com/view/matson-ai/home) Aug 2018 – Present
