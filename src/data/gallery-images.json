@@ -1,142 +1,282 @@
 [
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v1 (Front-View)",
-   "Path": "pics/1.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2 (Far-View)",
-   "Path": "pics/2.jpg"
- },
- {
-   "Title": "Manav Humanoid 3D Assembled Model (Front-View)",
-   "Path": "pics/3.jpg"
- },
- {
-   "Title": "Manav Humanoid 3D Assembled Model (TopSide-View)",
-   "Path": "pics/4.jpg"
- },
- {
-   "Title": "Manav Humanoid Raspberry Pi Brain (Top-View)",
-   "Path": "pics/5.jpg"
- },
- {
-   "Title": "Manav Humanoid 3D Assembled Model (LowerSide-View)",
-   "Path": "pics/6.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2 (Front-View)",
-   "Path": "pics/7.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Top-View)",
-   "Path": "pics/8.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Side-View)",
-   "Path": "pics/9.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (BackSide-View)",
-   "Path": "pics/10.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Far-View)",
-   "Path": "pics/11.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (Far-View)",
-   "Path": "pics/12.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Internal-View)",
-   "Path": "pics/13.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2 (Front-View)",
-   "Path": "pics/14.jpg"
- },
- {
-   "Title": "Amplitude Manipulated Articulate Jaw Mechanism(AMAJM)",
-   "Path": "pics/15.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2.5 (Far-View)",
-   "Path": "pics/16.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2.5 (Front-View)",
-   "Path": "pics/17.jpg"
- },
- {
-   "Title": "Advanced Eyes Articulate Mechanism(AEAM) v2.5 (Far-View)",
-   "Path": "pics/18.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (Side-View)",
-   "Path": "pics/19.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Internal-View)",
-   "Path": "pics/20.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (BackSide-View)",
-   "Path": "pics/21.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (Front-View)",
-   "Path": "pics/22.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (Back-View)",
-   "Path": "pics/23.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (Top-View)",
-   "Path": "pics/24.jpg"
- },
- {
-   "Title": "Manav Humanoid Head & Neck (BackSide-View)",
-   "Path": "pics/25.jpg"
- },
- {
-   "Title": "Manav Humanoid Head & Neck (Side-View)",
-   "Path": "pics/26.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso  (Front-View)",
-   "Path": "pics/27.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (BackInternal-View)",
-   "Path": "pics/28.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalSide-View)",
-   "Path": "pics/29.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalBack-View)",
-   "Path": "pics/30.jpg"
- },
- {
-   "Title": "Manav Humanoid Torso Disassembled  (Far-View)",
-   "Path": "pics/31.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalBackSide-View)",
-   "Path": "pics/32.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalSide-View)",
-   "Path": "pics/33.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalBack-View)",
-   "Path": "pics/34.jpg"
- },
- {
-   "Title": "Manav Humanoid Head (InternalBack-View)",
-   "Path": "pics/35.jpg"
- }
+  {
+    "photo": 1,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v1 (Front-View)"
+  },
+  {
+    "photo": 2,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2 (Far-View)"
+  },
+  {
+    "photo": 3,
+    "title": "Manav Humanoid 3D Assembled Model (Front-View)"
+  },
+  {
+    "photo": 4,
+    "title": "Manav Humanoid 3D Assembled Model (TopSide-View)"
+  },
+  {
+    "photo": 5,
+    "title": "Manav Humanoid Raspberry Pi Brain (Top-View)"
+  },
+  {
+    "photo": 6,
+    "title": "Manav Humanoid 3D Assembled Model (LowerSide-View)"
+  },
+  {
+    "photo": 7,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2 (Front-View)"
+  },
+  {
+    "photo": 8,
+    "title": "Manav Humanoid Head (Top-View)"
+  },
+  {
+    "photo": 9,
+    "title": "Manav Humanoid Head (Side-View)"
+  },
+  {
+    "photo": 10,
+    "title": "Manav Humanoid Head (BackSide-View)"
+  },
+  {
+    "photo": 11,
+    "title": "Manav Humanoid Head (Far-View)"
+  },
+  {
+    "photo": 12,
+    "title": "Manav Humanoid Torso (Far-View)"
+  },
+  {
+    "photo": 13,
+    "title": "Manav Humanoid Head (Internal-View)"
+  },
+  {
+    "photo": 14,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2 (Front-View)"
+  },
+  {
+    "photo": 15,
+    "title": "Amplitude Manipulated Articulate Jaw Mechanism (AMAJM)"
+  },
+  {
+    "photo": 16,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2.5 (Far-View)"
+  },
+  {
+    "photo": 17,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2.5 (Front-View)"
+  },
+  {
+    "photo": 18,
+    "title": "Advanced Eyes Articulate Mechanism (AEAM) v2.5 (Far-View)"
+  },
+  {
+    "photo": 19,
+    "title": "Manav Humanoid Torso (Side-View)"
+  },
+  {
+    "photo": 20,
+    "title": "Manav Humanoid Head (Internal-View)"
+  },
+  {
+    "photo": 21,
+    "title": "Manav Humanoid Torso (BackSide-View)"
+  },
+  {
+    "photo": 22,
+    "title": "Manav Humanoid Torso (Front-View)"
+  },
+  {
+    "photo": 23,
+    "title": "Manav Humanoid Torso (Back-View)"
+  },
+  {
+    "photo": 24,
+    "title": "Manav Humanoid Head (Top-View)"
+  },
+  {
+    "photo": 25,
+    "title": "Manav Humanoid Head & Neck (BackSide-View)"
+  },
+  {
+    "photo": 26,
+    "title": "Manav Humanoid Head & Neck (Side-View)"
+  },
+  {
+    "photo": 27,
+    "title": "Manav Humanoid Torso (Front-View)"
+  },
+  {
+    "photo": 28,
+    "title": "Manav Humanoid Head (BackInternal-View)"
+  },
+  {
+    "photo": 29,
+    "title": "Manav Humanoid Head (InternalSide-View)"
+  },
+  {
+    "photo": 30,
+    "title": "Manav Humanoid Head (InternalBack-View)"
+  },
+  {
+    "photo": 31,
+    "title": "Manav Humanoid Torso Disassembled (Far-View)"
+  },
+  {
+    "photo": 32,
+    "title": "Manav Humanoid Head (InternalBackSide-View)"
+  },
+  {
+    "photo": 33,
+    "title": "Manav Humanoid Head (InternalSide-View)"
+  },
+  {
+    "photo": 34,
+    "title": "Manav Humanoid Head (InternalBack-View)"
+  },
+  {
+    "photo": 35,
+    "title": "Manav Humanoid Head (InternalBack-View)"
+  },
+  {
+    "photo": 36,
+    "title": "Small microphone capsule held between two fingers"
+  },
+  {
+    "photo": 37,
+    "title": "Manav Humanoid Head wiring (Top-View)"
+  },
+  {
+    "photo": 38,
+    "title": "Manav Humanoid Head wiring (Side-View)"
+  },
+  {
+    "photo": 39,
+    "title": "Eye mechanism, speaker frame and microphone board on the workbench"
+  },
+  {
+    "photo": 40,
+    "title": "Microphone wired to a small amplifier board"
+  },
+  {
+    "photo": 41,
+    "title": "Speaker frame and amplifier board before assembly"
+  },
+  {
+    "photo": 42,
+    "title": "Speaker in its 3D printed frame with the microphone attached"
+  },
+  {
+    "photo": 43,
+    "title": "Speaker frame with the microphone and its board (Back-View)"
+  },
+  {
+    "photo": 44,
+    "title": "Raspberry Pi case and servo inside the Manav Humanoid Head (Back-View)"
+  },
+  {
+    "photo": 45,
+    "title": "Raspberry Pi case and wiring inside the Manav Humanoid Head (Side-View)"
+  },
+  {
+    "photo": 46,
+    "title": "Selfie with the first Manav Humanoid Head"
+  },
+  {
+    "photo": 47,
+    "title": "3D printer control board and wiring"
+  },
+  {
+    "photo": 48,
+    "title": "3D printer control board (Close-View)"
+  },
+  {
+    "photo": 49,
+    "title": "3D printer power wiring"
+  },
+  {
+    "photo": 50,
+    "title": "Tall black part standing on the 3D printer bed"
+  },
+  {
+    "photo": 51,
+    "title": "Servo and gear mounted on a 3D printed neck part"
+  },
+  {
+    "photo": 52,
+    "title": "3D printed neck pistons"
+  },
+  {
+    "photo": 53,
+    "title": "Manav Humanoid Head with both eyes fitted (Front-View)"
+  },
+  {
+    "photo": 54,
+    "title": "Arduino UNO inside the Manav Humanoid Head"
+  },
+  {
+    "photo": 55,
+    "title": "Manav Humanoid Head with Raspberry Pi and ribbon cables (Front-View)"
+  },
+  {
+    "photo": 56,
+    "title": "Manav Humanoid Head with Raspberry Pi and ribbon cables (Side-View)"
+  },
+  {
+    "photo": 57,
+    "title": "Raspberry Pi above the eye mechanism (Top-View)"
+  },
+  {
+    "photo": 58,
+    "title": "Fitting a servo to a 3D printed part"
+  },
+  {
+    "photo": 59,
+    "title": "3D printed gear next to a rotary tool kit"
+  },
+  {
+    "photo": 60,
+    "title": "3D printed gear (Close-View)"
+  },
+  {
+    "photo": 61,
+    "title": "Servo and gear assembly (Close-View)"
+  },
+  {
+    "photo": 62,
+    "title": "Servo and gear mounted in the 3D printed frame"
+  },
+  {
+    "photo": 63,
+    "title": "Servo driving a 3D printed gear (Close-View)"
+  },
+  {
+    "photo": 64,
+    "title": "Sensor board fitted inside the head shell"
+  },
+  {
+    "photo": 65,
+    "title": "Sensor openings on the outside of the head shell"
+  },
+  {
+    "photo": 66,
+    "title": "Eye mechanism inside the Manav Humanoid Head (Top-View)"
+  },
+  {
+    "photo": 67,
+    "title": "Eye mechanism and ribbon cable (Close-View)"
+  },
+  {
+    "photo": 68,
+    "title": "Hand-soldered circuit board with its wiring"
+  },
+  {
+    "photo": 69,
+    "title": "Raspberry Pi and ribbon cables inside the Manav Humanoid Head"
+  },
+  {
+    "photo": 70,
+    "title": "Raspberry Pi, ribbon cables and eye mechanism inside the Manav Humanoid Head"
+  }
 ]
