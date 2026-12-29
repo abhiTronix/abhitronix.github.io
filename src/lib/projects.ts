@@ -1,34 +1,58 @@
 import type { ImageMetadata } from 'astro';
 import csr from '@/assets/portfolio/csr.jpg';
+import deffcode from '@/assets/portfolio/deffcode.webp';
+import fastMcpGears from '@/assets/portfolio/fast-mcp-gears.webp';
 import gcc from '@/assets/portfolio/gcc.webp';
 import kropit from '@/assets/portfolio/kropit.webp';
 import manav from '@/assets/portfolio/manav.jpg';
 import matson from '@/assets/portfolio/matson.jpg';
-import opencv from '@/assets/portfolio/opencv_tbb.png';
 import stabilized from '@/assets/portfolio/Output_video.png';
 import taugv from '@/assets/portfolio/taugv_csr.jpg';
-import vidgear from '@/assets/portfolio/vidgear.png';
+import vidgear from '@/assets/portfolio/vidgear.webp';
 
 export interface Project {
   name: string;
-  /** Year and month the project started, as `YYYY-MM`. */
+  /** `YYYY-MM` of the first release in the changelog, or of the first commit. Projects without a public repo keep the date from the old site. */
   date: string;
   image: ImageMetadata;
   alt: string;
+  /** For a see-through logo: the background it was drawn for. */
+  logo?: 'on-dark' | 'on-light';
   text: string;
+  award?: string;
   skills: string[];
   link: { href: string; label: string };
 }
 
 const projects: Project[] = [
   {
+    name: 'Fast MCP Gears',
+    date: '2026-12',
+    image: fastMcpGears,
+    alt: 'Fast MCP Gears: video tools for AI agents',
+    text: 'Video tools for AI agents such as Claude Code, Codex and Cursor. An agent can watch a video, cut and convert it, remove camera shake, package it for streaming, and record or broadcast a camera or screen. Everything runs on your machine with FFmpeg, on the folders you allow.',
+    skills: ['Python', 'Model Context Protocol (MCP)', 'AI Agents', 'FFmpeg'],
+    link: { href: 'https://abhitronix.github.io/fast-mcp-gears/', label: 'Read the docs' },
+  },
+  {
+    name: 'DeFFcode',
+    date: '2022-03',
+    image: deffcode,
+    alt: 'DeFFcode logo',
+    logo: 'on-dark',
+    text: 'A cross-platform video frame decoder. It runs an FFmpeg pipeline in the background and hands you real-time, low-overhead frames in a few lines of Python, with full control over how FFmpeg decodes them.',
+    skills: ['Python', 'FFmpeg', 'Video Processing'],
+    link: { href: 'https://abhitronix.github.io/deffcode/', label: 'Read the docs' },
+  },
+  {
     name: 'VidGear',
     date: '2019-03',
     image: vidgear,
     alt: 'VidGear logo',
+    logo: 'on-light',
     text: 'A high-performance framework that provides an all-in-one video processing solution for building real-time applications in Python. It is an easy-to-use, highly extensible, multi-threaded and asyncio wrapper around specialized libraries like OpenCV, FFmpeg, ZeroMQ, picamera, Starlette and python-mss.',
     skills: ['Python', 'Computer Vision', 'Video Stabilization', 'Multi-Threading', 'Raspberry Pi'],
-    link: { href: 'https://github.com/abhiTronix/vidgear', label: 'GitHub' },
+    link: { href: 'https://abhitronix.github.io/vidgear/', label: 'Read the docs' },
   },
   {
     name: 'TAUGV-CSR',
@@ -36,6 +60,7 @@ const projects: Project[] = [
     image: taugv,
     alt: 'The TAUGV-CSR ground vehicle',
     text: 'A Tactically Assisted Unmanned Ground Vehicle with a Crawling Surveillance Robot attached. It provides remote surveillance and can maneuver over varied terrain.',
+    award: 'North Zone winner, DRDO DRUSE 2018',
     skills: ['Robotics (ROS)', 'Computer Vision', 'Machine Learning', 'Embedded Systems'],
     link: { href: 'https://sites.google.com/view/taugv-csr/home', label: 'Overview' },
   },
@@ -61,7 +86,7 @@ const projects: Project[] = [
     name: 'KropiT: AI-powered face cropper',
     date: '2020-07',
     image: kropit,
-    alt: 'KropiT in two steps: pick a photo, get the cropped faces',
+    alt: 'KropiT finding a tilted face and an off-center face in two photos, then straightening and cropping both',
     text: 'An Android app, formerly known as PiciT, for profile pictures and passport-size photos. Add your images and it finds, crops and aligns every face at the press of a button.',
     skills: ['Android', 'Deep Learning', 'Computer Vision'],
     link: { href: 'https://kropit.wordpress.com/', label: 'Try it' },
@@ -92,15 +117,6 @@ const projects: Project[] = [
     text: 'Automated Bash scripts that produce precompiled GCC toolchains for the Raspberry Pi. Use them natively on the Pi with full C++17, or on any Linux system to cross-compile programs that need more memory than the Pi has.',
     skills: ['GCC Toolchains', 'Raspberry Pi'],
     link: { href: 'https://sourceforge.net/projects/raspberry-pi-cross-compilers', label: 'SourceForge' },
-  },
-  {
-    name: 'OpenCV + TBB for Raspberry Pi',
-    date: '2017-12',
-    image: opencv,
-    alt: 'OpenCV package opened in the Raspberry Pi package installer',
-    text: 'Optimized, precompiled OpenCV 4.0.0 binaries with TBB (2018 Update 6) for the Raspberry Pi 3.',
-    skills: ['Raspberry Pi', 'Computer Vision', 'Multi-Processing'],
-    link: { href: 'https://github.com/abhiTronix/OpenCV_Raspberry_pi_TBB', label: 'GitHub' },
   },
 ];
 

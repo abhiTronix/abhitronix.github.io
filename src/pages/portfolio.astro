@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Trophy } from 'lucide-react';
 import { Image } from 'astro:assets';
 import PageHead from '@/components/PageHead.astro';
 import Base from '@/layouts/Base.astro';
@@ -11,7 +11,7 @@ const month = (date: string) => new Date(`${date}-01T00:00:00Z`).toLocaleDateStr
 <Base title="Projects" description="Robots, vision software and Raspberry Pi tools by Abhishek Thakur, newest first." overlap>
   <PageHead title="Projects" curve="faces">
     <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">
-      Robots, vision software and Raspberry Pi tools, newest first. The libraries I work on now are on the <a class="link" href="/#projects">home page</a>.
+      Robots, vision software and Raspberry Pi tools, newest first.
     </p>
   </PageHead>
   <ol class="timeline wrap relative mt-16">
@@ -22,12 +22,13 @@ const month = (date: string) => new Date(`${date}-01T00:00:00Z`).toLocaleDateStr
             <p class="text-muted-foreground"><time datetime={p.date}>{month(p.date)}</time></p>
             <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h2>
             <p class="mt-4 max-w-[58ch] text-pretty text-muted-foreground">{p.text}</p>
+            {p.award && <p class="mt-4 flex items-center gap-2 font-bold"><Trophy className="size-4 shrink-0 text-warm" aria-hidden />{p.award}</p>}
             <p class="mt-4 text-sm">{p.skills.join(', ')}</p>
             <a href={p.link.href} class="link mt-4 inline-flex min-h-11 items-center gap-1.5 text-lg">
               {p.link.label}<span class="sr-only">: {p.name}</span><ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
-          <Image src={p.image} alt={p.alt} widths={[420, 720, 1080]} sizes="(min-width: 48rem) 34rem, 85vw" class:list={['aspect-[2/1] w-full rounded-xl border', p.name === 'VidGear' ? 'bg-white object-contain p-6' : 'object-cover']} />
+          <Image src={p.image} alt={p.alt} widths={[420, 720, 1080]} sizes="(min-width: 48rem) 34rem, 85vw" class:list={['aspect-[2/1] w-full rounded-xl border', p.logo ? 'object-contain p-6' : 'object-cover', p.logo === 'on-light' && 'bg-white', p.logo === 'on-dark' && 'bg-[#07080b]']} />
         </li>
       ))
     }
