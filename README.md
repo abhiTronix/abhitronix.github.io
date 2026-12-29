@@ -78,6 +78,7 @@ The tests open every page on a phone and a desktop screen. They check old addres
 
 Every push to `master` builds the site, runs the tests, and publishes to GitHub Pages only if they all pass. The same run happens every Monday to refresh the project numbers. Pull requests are tested but not published.
 
+<!--
 ## Files other projects depend on
 
 VidGear and DeFFcode load these from this site, so never move, rename or delete them:
@@ -87,6 +88,7 @@ VidGear and DeFFcode load these from this site, so never move, rename or delete 
 - everything in `public/html/`
 
 The docs of three projects share this domain at `/vidgear/`, `/deffcode/` and `/fast-mcp-gears/`. Do not add pages at those addresses.
+-->
 
 ## Built with
 
