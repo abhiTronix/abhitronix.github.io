@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const scenes = ['eye', 'sketch', 'brain', 'jaw', 'print', 'cores', 'faces'] as const;
+export const scenes = ['eye', 'sketch', 'brain', 'jaw', 'print', 'faces'] as const;
 
 const blog = defineCollection({
   loader: glob({

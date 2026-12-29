@@ -19,6 +19,8 @@
     "@astrojs/react": "^7.1.11",
     "@astrojs/rss": "^4.0.20",
     "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource/stix-two-text": "^6.0.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.4",

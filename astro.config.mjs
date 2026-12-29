@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
   // Page 2 of the old home page. Never add /vidgear, /deffcode or /fast-mcp-gears: those repos publish there.
-  redirects: { '/page2': '/archive/' },
+  redirects: { '/page2': '/archive/', '/2019/01/15/VC4CL-1': '/archive/' },
   markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } } },
   security: {
     csp: {

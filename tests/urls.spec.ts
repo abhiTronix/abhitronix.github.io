@@ -15,7 +15,7 @@ const hotlinks = [
     'anamorphic.mp4', 'ten_bit422.mkv', 'gray.mkv', 'anim.gif', 'corrupt.ts', 'truncated.ts', 'raw.h264',
   ].map((f) => `/html/vidstab_tests/${f}`),
 ];
-const pages = ['/', '/about/', '/archive/', '/archive/?tag=Artificial+Intelligence', '/portfolio/', '/gallery/', '/page2/', '/offline.html'];
+const pages = ['/', '/about/', '/archive/', '/archive/?tag=Artificial+Intelligence', '/portfolio/', '/gallery/', '/page2/', '/2019/01/15/VC4CL-1/', '/offline.html'];
 const files = ['/feed.xml', '/sitemap.xml', '/robots.txt', '/sw.js', '/pwa/manifest.json', '/google554610f2f14e1c1c.html'];
 
 test('every address from the old site still works', async ({ request }) => {

@@ -46,7 +46,7 @@ One person's video-processing toolchain, from decoding (DeFFcode) to capture and
 
 - `src/data/github.json`: pinned projects, stars, forks, downloads. On 2026-12-29: VidGear 3,747 stars and 1,128,546 PyPI downloads; DeFFcode 223 and 336,658; Raspberry Pi toolchains 672 stars and 116,303 SourceForge downloads.
 - 70 photos and 17 videos of Manav the humanoid; `src/assets/portfolio` for other projects.
-- 14 posts in `src/content/blog`.
+- 13 posts in `src/content/blog`.
 - VidGear and DeFFcode are archived on Zenodo with DOIs.
 - Absent, never to be invented: testimonials, employers, awards, user counts, client names.
 

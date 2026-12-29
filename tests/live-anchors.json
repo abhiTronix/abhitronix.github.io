@@ -96,23 +96,6 @@
   "circuit-designingsimplified",
   "mechanism-integrationconclusion"
  ],
- "/2019/01/15/VC4CL-1/": [
-  "types-of-gpu-interfaces",
-  "opencl",
-  "opencl-api",
-  "the-opencl-standard",
-  "opencl-kernels",
-  "raspberry-pi-gpu-hardware",
-  "vc4cl",
-  "vc4cl-implementation-consists-of",
-  "vc4cl-library-installation-for-raspbian",
-  "important-points",
-  "vc4cl-installation",
-  "validate-vc4cl-installation",
-  "vc4cl-parallel-computing-with-parallel-programming",
-  "1d-vector-addition",
-  "conclusion"
- ],
  "/2019/01/30/humanoid-AEAM-4/": [
   "modifications",
   "1-replacing-camera-module-for-aeam",
