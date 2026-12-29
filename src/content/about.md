@@ -1,5 +1,5 @@
 
-I'm **Abhishek Singh Thakur** a.k.a *@abhiTronix* - a visionary engineer, developer and passionate researcher. Since childhood, I have been fascinated with the intelligent robots in video games and movies and their colossal power inspired me to create something similiar. In order to realize this goal, i’m currently exploiting existing open-source libraries and resources in the field of Robotics and Artificial-Intelligence (Deep Learning/ Computer Vision/ Machine Learning). A few of my such creations are:
+I'm **Abhishek Singh Thakur** a.k.a. *@abhiTronix*, a visionary engineer, developer and passionate researcher. Since childhood, I have been fascinated with intelligent robots in video games and movies, and their colossal power inspired me to create something similar. To realize this goal, I’m currently exploiting existing open-source libraries and resources in the fields of Robotics and Artificial Intelligence (Deep Learning/Computer Vision/Machine Learning). A few of my creations are:
 
 - [Manav - A Life-Sized Humanoid](https://abhitronix.github.io/archive/?tag=Humanoid) Nov 2018 – Present
 - [Tactically Assisted Unmanned Ground Vehicle with Crawling Surveillance Robot](https://sites.google.com/view/taugv-csr/home) Dec 2017 – May 2018
