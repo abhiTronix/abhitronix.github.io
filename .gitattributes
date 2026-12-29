@@ -1,2 +1,25 @@
-# Specify filepatterns you want to assign special attributes.
+# Text files: LF in the repo and in every checkout
+* text=auto eol=lf
 
+# Never normalise binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+*.mp4   binary
+*.mkv   binary
+*.h264  binary
+
+# These .ts files are MPEG-TS videos, not TypeScript
+public/html/vidstab_tests/*.ts binary
+html/vidstab_tests/*.ts        binary
+
+# Generated
+package-lock.json linguist-generated=true -diff
