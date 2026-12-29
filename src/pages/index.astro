@@ -1,10 +1,280 @@
 ---
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Pause, Play, Star } from 'lucide-react';
+import { Image } from 'astro:assets';
+import sharp from 'sharp';
+import manav from '@/assets/gallery/22.webp';
+import Curve from '@/components/Curve.astro';
+import { buttonVariants } from '@/components/ui/button';
+import github from '@/data/github.json';
+import photos from '@/data/gallery-images.json';
+import videos from '@/data/gallery-videos.json';
 import Base from '@/layouts/Base.astro';
-import { getPosts } from '@/lib/posts';
-const posts = await getPosts();
+import { formatDate, getPosts } from '@/lib/posts';
+import { beta, rho, sigma } from '@/lib/lorenz';
+
+const posts = (await getPosts()).slice(0, 3);
+const n = (value: number) => value.toLocaleString('en-US');
+const pin = (name: string) => github.pinned.find((p) => p.name === name)!;
+const { downloads, toolchains } = github;
+const millions = Math.floor((downloads.vidgear + downloads.deffcode) / 100_000) / 10;
+
+const libraries = [
+  {
+    ...pin('vidgear'),
+    title: 'VidGear',
+    text: 'Capture, stabilize, stream and write video in Python. One simple, multi-threaded wrapper around OpenCV, FFmpeg, ZeroMQ, picamera and more.',
+    install: 'pip install vidgear[core]',
+    downloads: downloads.vidgear,
+  },
+  {
+    ...pin('deffcode'),
+    title: 'DeFFcode',
+    text: 'Decode video frames with FFmpeg from pure Python. Any source FFmpeg can open comes back as frames you can use right away.',
+    install: 'pip install deffcode',
+    downloads: downloads.deffcode,
+  },
+];
+// Anything newly pinned on GitHub shows up here by itself
+const others = [...github.pinned.filter((p) => !['vidgear', 'deffcode'].includes(p.name)), toolchains].sort(
+  (a, b) => b.stargazerCount - a.stargazerCount,
+);
+const plain = (text: string) => text.replace(/:\w+:|\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/\s+/g, ' ').trim();
+
+// VidGear's stabilizer in one picture: a shaky camera path and its moving average
+let seed = 7;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+const shaky: number[] = [];
+for (let i = 0, y = 0; i < 161; i++) shaky.push((y = y * 0.86 + random() * 34));
+const steady = shaky.map((_, i) => {
+  const near = shaky.slice(Math.max(0, i - 14), i + 15);
+  return near.reduce((a, b) => a + b, 0) / near.length;
+});
+const line = (values: number[]) => 'M' + values.map((y, i) => `${i * 4} ${(80 + y * 1.3).toFixed(1)}`).join('L');
+
+// DeFFcode in one picture: a photo decoded to a small frame of raw pixels
+const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp').extract({ left: 0, top: 480, width: 1440, height: 810 }).resize(48, 27).png({ palette: true }).toBuffer()).toString('base64')}`;
 ---
 
-<Base>
-  <h1>AbhiTronix Verse</h1>
-  <ul>{posts.map((p) => <li><a href={p.url}>{p.data.title}</a></li>)}</ul>
+<Base overlap>
+  <section class="hero relative isolate flex min-h-svh flex-col overflow-clip" data-attractor aria-labelledby="hero-title">
+    <canvas class="absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100" aria-hidden="true"></canvas>
+    <div class="scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap mt-auto pt-[46svh] pb-8 sm:pt-32 sm:pb-16">
+      <h1 id="hero-title" class="display max-w-[19ch] text-[clamp(2.5rem,5.6vw,4.5rem)]">Open-source tools for machines that see</h1>
+      <p class="mt-5 max-w-[44ch] text-lg text-pretty sm:text-xl">
+        I'm Abhishek Thakur. I make VidGear and DeFFcode, Python video libraries with more than {millions} million downloads, and I build robots.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#projects" class={buttonVariants({ size: 'lg' })}>See the projects<ArrowDown data-icon="inline-end" aria-hidden /></a>
+        <a href="https://github.com/abhiTronix" class={buttonVariants({ size: 'lg', variant: 'secondary' })}>GitHub<ArrowUpRight data-icon="inline-end" aria-hidden /></a>
+      </div>
+    </div>
+    <div class="wrap flex min-h-14 items-center justify-between gap-6 pb-3 text-sm text-muted-foreground">
+      <p class="font-math max-md:hidden">
+        <span class="mr-6">dx/dt = σ(y − x)</span><span class="mr-6">dy/dt = x(ρ − z) − y</span><span>dz/dt = xy − βz</span>
+      </p>
+      <p class="font-math md:hidden">Lorenz attractor</p>
+      <div class="flex items-center gap-4 tabular-nums">
+        <p class="font-math mr-4 max-lg:hidden">σ = {sigma}, ρ = {rho}, β = {beta.toFixed(2)}</p>
+        <p class="flex max-sm:hidden" aria-hidden="true">
+          {['x', 'y', 'z'].map((axis) => <span class="w-20"><i class="font-math">{axis}</i> <span data-axis /></span>)}
+        </p>
+        <button type="button" data-pause hidden class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+          <Pause className="in-data-[state=paused]:hidden" aria-hidden /><Play className="in-data-[state=playing]:hidden" aria-hidden />
+        </button>
+      </div>
+    </div>
+    <noscript><style>.hero { background-image: var(--still) !important; }</style></noscript>
+  </section>
+
+  <section id="projects" class="wrap pt-24 sm:pt-32" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="display text-4xl sm:text-5xl">Projects</h2>
+    <div class="mt-12 grid gap-x-12 gap-y-16 lg:grid-cols-2">
+      {
+        libraries.map((p) => (
+          <article class="flex flex-col">
+            <div class="relative aspect-[16/8] overflow-hidden rounded-xl border bg-card" aria-hidden="true">
+              {p.title === 'VidGear' ? (
+                <svg viewBox="0 0 640 160" preserveAspectRatio="none" fill="none" class="unroll absolute inset-0 size-full">
+                  <path d={line(shaky)} stroke="var(--muted-foreground)" stroke-opacity=".55" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+                  <path d={line(steady)} stroke="var(--warm)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                </svg>
+              ) : (
+                <img src={frame} alt="" width="48" height="27" class="scan absolute inset-0 size-full object-cover [image-rendering:pixelated]" />
+              )}
+            </div>
+            <p class="mt-3 text-sm text-muted-foreground">
+              {p.title === 'VidGear' ? 'A shaky camera path, and the same path after stabilizing.' : 'One decoded frame: 48 × 27 pixels of a robot.'}
+            </p>
+            <h3 class="mt-7 text-3xl font-bold tracking-tight">{p.title}</h3>
+            <p class="mt-3 max-w-[52ch] text-lg text-pretty text-muted-foreground">{p.text}</p>
+            <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <span class="flex items-center gap-1.5"><Star className="size-4 text-warm" aria-hidden />{n(p.stargazerCount)} stars</span>
+              <span>{n(p.downloads)} downloads</span>
+            </p>
+            <div class="mt-6 flex h-12 items-center justify-between rounded-lg border bg-card pl-4">
+              <code class="overflow-x-auto text-[0.95rem] whitespace-nowrap">{p.install}</code>
+              <button type="button" data-copy={p.install} aria-label={`Copy the ${p.title} install command`} hidden class={`group/copy ${buttonVariants({ variant: 'ghost', size: 'icon-lg' })}`}>
+                <Copy className="group-data-copied/copy:hidden" aria-hidden /><Check className="hidden text-warm group-data-copied/copy:block" aria-hidden />
+              </button>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href={`${p.homepageUrl}/`} class={buttonVariants({ size: 'lg' })}>Read the docs<span class="sr-only"> for {p.title}</span></a>
+              <a href={p.url} class={buttonVariants({ size: 'lg', variant: 'secondary' })}>Source<span class="sr-only"> of {p.title}</span></a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <ul class="mt-20 border-t">
+      {
+        others.map((p) => (
+          <li class="border-b">
+            <a href={p.homepageUrl || p.url} class="group grid gap-x-8 gap-y-1 py-6 md:grid-cols-[16rem_1fr_auto] md:items-baseline">
+              <h3 class="text-xl font-bold tracking-tight break-words transition-colors duration-200 group-hover:text-warm">{p.name}</h3>
+              <p class="max-w-[62ch] text-pretty text-muted-foreground">{plain(p.description)}</p>
+              <p class="flex items-center gap-4 text-sm text-muted-foreground tabular-nums md:justify-self-end">
+                {p.stargazerCount > 0 && <span class="flex items-center gap-1.5"><Star className="size-3.5 text-warm" aria-hidden />{n(p.stargazerCount)}<span class="sr-only"> stars</span></span>}
+                {p.primaryLanguage.name}
+                <ArrowUpRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8"><a href="/portfolio/" class="link text-lg">All projects since 2017</a></p>
+  </section>
+
+  <section class="wrap pt-28 sm:pt-40" aria-labelledby="record-title">
+    <h2 id="record-title" class="sr-only">In numbers</h2>
+    <p class="record max-w-[24ch] text-[clamp(1.9rem,4.6vw,3.5rem)] leading-[1.18] font-semibold tracking-tight sm:max-w-none">
+      <span>VidGear has <b>{n(pin('vidgear').stargazerCount)} stars</b> on GitHub and <b>{n(downloads.vidgear)} downloads</b> from PyPI.</span>{' '}
+      <span>DeFFcode adds <b>{n(downloads.deffcode)}</b> more.</span>{' '}
+      <span>The Raspberry Pi toolchains, with <b>{n(toolchains.stargazerCount)} stars</b>, were downloaded <b>{n(downloads['raspberry-pi-cross-compilers'])} times</b>.</span>
+    </p>
+    <p class="mt-8 max-w-[62ch] text-muted-foreground">
+      Counted by GitHub, PyPI and SourceForge on {formatDate(new Date(github.updated))}. Both libraries are archived on Zenodo, so you can cite them:{' '}
+      <a class="link" href="https://doi.org/10.5281/zenodo.25457942">VidGear</a> and <a class="link" href="https://doi.org/10.5281/zenodo.25424721">DeFFcode</a>.
+    </p>
+  </section>
+
+  <section class="wrap pt-28 sm:pt-40" aria-labelledby="manav-title">
+    <div class="grid items-center gap-x-16 gap-y-10 md:grid-cols-[5fr_6fr]">
+      <Image src={manav} alt="Manav's golden 3D printed face with moving eyes, on its black neck frame" widths={[420, 720, 1080]} sizes="(min-width: 48rem) 45vw, 90vw" class="aspect-[4/5] w-full rounded-xl object-cover object-[42%_45%]" />
+      <div>
+        <h2 id="manav-title" class="display text-4xl sm:text-5xl">Manav, a humanoid that looks back</h2>
+        <p class="mt-6 max-w-[52ch] text-lg text-pretty text-muted-foreground">
+          I designed, 3D printed and wired a life-sized robot head. A Raspberry Pi runs it. A camera in the eyes follows what it sees, and the jaw moves with the voice.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/gallery/" class={buttonVariants({ size: 'lg' })}>See {photos.length} photos and {videos.length} videos</a>
+          <a href="/archive/?tag=Humanoid" class={buttonVariants({ size: 'lg', variant: 'secondary' })}>Read how I built it</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-28 sm:pt-40" aria-labelledby="posts-title">
+    <h2 id="posts-title" class="display text-4xl sm:text-5xl">From the blog</h2>
+    <ul class="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-3">
+      {
+        posts.map((p) => (
+          <li>
+            <a href={p.url} class="group block">
+              <Curve name={p.data.scene} class="h-44 transition-transform duration-500 ease-out group-hover:scale-105" />
+              <h3 class="mt-5 text-xl font-bold tracking-tight transition-colors duration-200 group-hover:text-warm">{p.data.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">{formatDate(p.date)}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-10"><a href="/archive/" class="link inline-flex items-center gap-2 text-lg">All posts<ArrowRight className="size-4" aria-hidden /></a></p>
+  </section>
 </Base>
+
+<style>
+  .hero {
+    --still: url("/lorenz.svg");
+    background: center / cover no-repeat;
+  }
+  .hero:global(.no-gl) {
+    background-image: var(--still);
+  }
+  /* Keeps the words readable over the lines, and fades the picture into the page */
+  .scrim {
+    background:
+      linear-gradient(to top, var(--background), transparent 22%),
+      radial-gradient(ellipse 62rem 34rem at 12% 82%, color-mix(in oklab, var(--background) 88%, transparent), transparent 72%);
+  }
+  .record span {
+    color: var(--muted-foreground);
+  }
+  .record b {
+    font-weight: inherit;
+    color: var(--foreground);
+  }
+  @supports (animation-timeline: view()) {
+    .unroll,
+    .scan {
+      animation: unroll linear both;
+    }
+    /* Separate rules: the minifier would fold the timeline into the shorthand, which browsers reject */
+    svg.unroll,
+    img.scan {
+      animation-timeline: view();
+      animation-range: entry 30% cover 48%;
+    }
+    .scan {
+      animation-name: scan;
+      animation-timing-function: steps(27);
+    }
+    .record b {
+      animation: light linear both;
+    }
+    p.record b {
+      animation-timeline: view();
+      animation-range: cover 12% cover 38%;
+    }
+  }
+  @keyframes unroll {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes scan {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes light {
+    from {
+      color: var(--muted-foreground);
+    }
+    to {
+      color: var(--warm);
+    }
+  }
+</style>
+
+<script>
+  import { start } from '@/scripts/attractor';
+
+  start(document.querySelector<HTMLElement>('[data-attractor]')!);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.dataset.copied = '';
+      setTimeout(() => delete button.dataset.copied, 1600);
+    });
+  }
+</script>

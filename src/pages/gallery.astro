@@ -1,5 +1,36 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Gallery, { type Item } from '@/components/Gallery';
+import PageHead from '@/components/PageHead.astro';
+import photoList from '@/data/gallery-images.json';
+import videoList from '@/data/gallery-videos.json';
 import Base from '@/layouts/Base.astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>(['../assets/gallery/*.webp', '../assets/videos/*.jpg'], { eager: true });
+const thumb = async (src: ImageMetadata, height: number) => (await getImage({ src, width: 640, height, fit: 'cover', quality: 62 })).src;
+
+const photos: Item[] = await Promise.all(
+  photoList.map(async ({ photo, title }) => {
+    const src = files[`../assets/gallery/${photo}.webp`].default;
+    return { title, href: src.src, thumb: await thumb(src, 480) };
+  }),
+);
+const videos: Item[] = await Promise.all(
+  videoList.map(async ({ id, title }) => ({
+    title,
+    video: id,
+    href: `https://www.youtube.com/watch?v=${id}`,
+    thumb: await thumb(files[`../assets/videos/${id}.jpg`].default, 360),
+  })),
+);
 ---
 
-<Base title="Gallery"><h1>Gallery</h1></Base>
+<Base title="Gallery" description="Photos and videos of Manav, a life-sized 3D printed humanoid, while it was being built." overlap>
+  <PageHead title="Gallery" curve="eye">
+    <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">
+      Manav on the workbench: {photos.length} photos and <a class="link" href="#videos">{videos.length} videos</a> of a humanoid head being built.
+    </p>
+  </PageHead>
+  <div class="wrap pt-14"><Gallery client:load photos={photos} videos={videos} /></div>
+</Base>

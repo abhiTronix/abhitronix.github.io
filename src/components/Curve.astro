@@ -1,0 +1,25 @@
+---
+import { curves } from '@/lib/curves';
+
+interface Props {
+  name: keyof typeof curves;
+  /** Draw the lines when the page opens. */
+  animate?: boolean;
+  class?: string;
+}
+const { name, animate, class: className } = Astro.props;
+---
+
+<svg viewBox="-225 -225 450 450" fill="none" stroke={`url(#curve-${name})`} aria-hidden="true" class:list={[animate && 'draw', className]}>
+  <defs>
+    <linearGradient id={`curve-${name}`} gradientUnits="userSpaceOnUse" x1="-200" x2="200" y1="0" y2="0">
+      <stop stop-color="var(--warm)"></stop>
+      <stop offset="1" stop-color="var(--cool)"></stop>
+    </linearGradient>
+  </defs>
+  {
+    curves[name].paths.map((d, i) => (
+      <path d={d} pathLength="1" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" style={`--i:${i}`} />
+    ))
+  }
+</svg>

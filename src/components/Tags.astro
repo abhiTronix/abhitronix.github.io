@@ -1,0 +1,26 @@
+---
+import { tagUrl } from '@/lib/posts';
+
+interface Props {
+  tags: string[];
+  class?: string;
+}
+const { tags, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-2', className]}>
+  <slot />
+  {
+    tags.map((tag) => (
+      <li>
+        <a
+          href={tagUrl(tag)}
+          data-tag={tag.toLowerCase()}
+          class="flex min-h-9 items-center rounded-full border bg-background px-3.5 text-sm transition-colors duration-200 hover:border-warm aria-[current]:border-warm aria-[current]:bg-warm aria-[current]:text-primary-foreground"
+        >
+          {tag}
+        </a>
+      </li>
+    ))
+  }
+</ul>

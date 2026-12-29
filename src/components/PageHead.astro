@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { curves } from '@/lib/curves';
+import Curve from './Curve.astro';
+
+interface Props {
+  title: string;
+  curve: ComponentProps<typeof Curve>['name'];
+}
+const { title, curve } = Astro.props;
+---
+
+<header class="relative isolate overflow-clip border-b">
+  <Curve name={curve} animate class="absolute top-1/2 right-[max(-4rem,calc(50%-40rem))] -z-10 h-[34rem] -translate-y-1/2 max-md:h-[22rem] max-md:opacity-30" />
+  <div class="wrap flex min-h-[26rem] flex-col justify-end pt-36 pb-10 sm:min-h-[30rem]">
+    <h1 class="display max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.25rem)]">{title}</h1>
+    <slot />
+  </div>
+  <p class="font-math absolute right-5 bottom-3 text-sm text-muted-foreground max-md:hidden" aria-hidden="true">{curves[curve].formula}</p>
+</header>

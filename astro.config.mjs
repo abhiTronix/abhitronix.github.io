@@ -1,12 +1,20 @@
 // @ts-check
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://abhitronix.github.io',
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Host Grotesk',
+      cssVariable: '--font-host',
+      options: { variants: [{ src: ['@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2'], weight: '300 800', style: 'normal' }] },
+    },
+  ],
   // Page 2 of the old home page. Never add /vidgear, /deffcode or /fast-mcp-gears: those repos publish there.
   redirects: { '/page2': '/archive/', '/2019/01/15/VC4CL-1': '/archive/' },
   markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } } },

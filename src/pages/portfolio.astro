@@ -1,5 +1,80 @@
 ---
+import { ArrowUpRight } from 'lucide-react';
+import { Image } from 'astro:assets';
+import PageHead from '@/components/PageHead.astro';
 import Base from '@/layouts/Base.astro';
+import projects from '@/lib/projects';
+
+const month = (date: string) => new Date(`${date}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<Base title="Projects"><h1>Projects</h1></Base>
+<Base title="Projects" description="Robots, vision software and Raspberry Pi tools by Abhishek Thakur, newest first." overlap>
+  <PageHead title="Projects" curve="faces">
+    <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">
+      Robots, vision software and Raspberry Pi tools, newest first. The libraries I work on now are on the <a class="link" href="/#projects">home page</a>.
+    </p>
+  </PageHead>
+  <ol class="timeline wrap relative mt-16">
+    {
+      projects.map((p) => (
+        <li class="relative grid gap-x-14 gap-y-6 pb-20 pl-9 last:pb-0 md:grid-cols-[1fr_1.1fr] md:pl-14">
+          <div>
+            <p class="text-muted-foreground"><time datetime={p.date}>{month(p.date)}</time></p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h2>
+            <p class="mt-4 max-w-[58ch] text-pretty text-muted-foreground">{p.text}</p>
+            <p class="mt-4 text-sm">{p.skills.join(', ')}</p>
+            <a href={p.link.href} class="link mt-4 inline-flex min-h-11 items-center gap-1.5 text-lg">
+              {p.link.label}<span class="sr-only">: {p.name}</span><ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </div>
+          <Image src={p.image} alt={p.alt} widths={[420, 720, 1080]} sizes="(min-width: 48rem) 34rem, 85vw" class:list={['aspect-[2/1] w-full rounded-xl border', p.name === 'VidGear' ? 'bg-white object-contain p-6' : 'object-cover']} />
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+
+<style>
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    inset: 0.6rem auto 0 5px;
+    width: 2px;
+    background: var(--border);
+  }
+  /* The line fills in as you read down */
+  .timeline::after {
+    background: linear-gradient(var(--warm), var(--cool));
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0.4rem;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--warm);
+    background: var(--background);
+  }
+  @supports (animation-timeline: view()) {
+    /* Two rules on purpose, see global.css */
+    .timeline::after {
+      animation: grow linear both;
+    }
+    ol.timeline::after {
+      animation-timeline: view();
+      animation-range: contain 0% contain 100%;
+    }
+  }
+  @keyframes grow {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

@@ -1,19 +1,14 @@
 {
   "name": "AbhiTronix Verse",
-  "short_name": "AbhiTronix Verse",
-  "description": "A Visionary Researcher.",
-  "icons": [{
-    "src": "icons/128.png",
-    "sizes": "128x128",
-    "type": "image/png"
-  }, {
-    "src": "icons/512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }],
-  "background_color": "#fff",
-  "theme_color": "#000",
+  "short_name": "AbhiTronix",
+  "description": "Robotics, artificial intelligence and embedded projects by Abhishek Thakur, creator of VidGear and DeFFcode.",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
   "start_url": "/",
-  "display": "standalone",
-  "orientation": "portrait"
+  "display": "standalone"
 }

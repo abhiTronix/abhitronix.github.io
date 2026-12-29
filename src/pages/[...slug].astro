@@ -1,7 +1,10 @@
 ---
 import { render } from 'astro:content';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import PageHead from '@/components/PageHead.astro';
+import Tags from '@/components/Tags.astro';
 import Base from '@/layouts/Base.astro';
-import { formatDate, getPosts, tagUrl } from '@/lib/posts';
+import { formatDate, getPosts } from '@/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -9,21 +12,30 @@ export async function getStaticPaths() {
 }
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const { title, subtitle, tags, description } = post.data;
+const { title, subtitle, tags, scene, description } = post.data;
 ---
 
-<Base title={title} description={description ?? subtitle} article={{ date: post.date, tags }}>
+<Base title={title} description={description ?? subtitle} article={{ date: post.date, tags }} overlap>
   <article>
-    <header>
-      <h1>{title}</h1>
-      {subtitle && <p>{subtitle}</p>}
-      <p><time datetime={post.date.toISOString()}>{formatDate(post.date)}</time> · {post.minutes} min read</p>
-      <ul>{tags.map((tag) => <li><a href={tagUrl(tag)}>{tag}</a></li>)}</ul>
-    </header>
-    <div class="prose"><Content /></div>
+    <PageHead title={title} curve={scene}>
+      {subtitle && <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">{subtitle}</p>}
+      <p class="mt-4 text-muted-foreground"><time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>, {post.minutes} min read</p>
+      <Tags tags={tags} class="mt-6" />
+    </PageHead>
+    <div class="wrap pt-14"><div class="prose mx-auto text-lg sm:prose-lg"><Content /></div></div>
   </article>
-  <nav aria-label="More posts">
-    {older && <a href={older.url} rel="prev">{older.data.title}</a>}
-    {newer && <a href={newer.url} rel="next">{newer.data.title}</a>}
+  <nav aria-label="More posts" class="wrap mt-20 grid gap-x-12 border-t sm:grid-cols-2">
+    {
+      [older && { post: older, rel: 'prev', label: 'Older' }, newer && { post: newer, rel: 'next', label: 'Newer' }].map((l) =>
+        l ? (
+          <a href={l.post.url} rel={l.rel} class:list={['group py-7', l.rel === 'next' && 'sm:col-start-2 sm:text-right']}>
+            <span class="inline-flex items-center gap-2 text-sm text-muted-foreground">
+              {l.rel === 'prev' && <ArrowLeft className="size-4" aria-hidden />}{l.label}{l.rel === 'next' && <ArrowRight className="size-4" aria-hidden />}
+            </span>
+            <span class="mt-1 block text-xl font-bold tracking-tight transition-colors duration-200 group-hover:text-warm">{l.post.data.title}</span>
+          </a>
+        ) : null,
+      )
+    }
   </nav>
 </Base>

@@ -1,5 +1,9 @@
 ---
 import { createHash } from 'node:crypto';
+import { Font } from 'astro:assets';
+import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import Logo from '@/components/Logo.astro';
+import { buttonVariants } from '@/components/ui/button';
 import { site } from '@/lib/site';
 import '@/styles/global.css';
 
@@ -9,15 +13,17 @@ interface Props {
   image?: string;
   article?: { date: Date; tags: string[] };
   noindex?: boolean;
+  /** Let the page start behind the header. */
+  overlap?: boolean;
 }
-const { title, description = site.description, image = '/og.png', article, noindex } = Astro.props;
+const { title, description = site.description, image = '/og.png', article, noindex, overlap } = Astro.props;
 const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const path = Astro.url.pathname;
 
-// Runs before first paint so the theme never flashes
-const themeScript = `try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.classList.toggle('dark',t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)`;
+// Dark unless the visitor chose light. Runs before first paint so the theme never flashes.
+const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`;
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).digest('base64')}`);
 
 const jsonLd = article && {
@@ -34,7 +40,7 @@ const jsonLd = article && {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,7 +49,8 @@ const jsonLd = article && {
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#07080b" />
+    <Font cssVariable="--font-host" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -60,15 +67,25 @@ const jsonLd = article && {
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
-    <header>
-      <a href="/">{site.title}</a>
+    <a href="#main" class={`${buttonVariants()} fixed top-2 left-2 z-50 not-focus:sr-only`}>Skip to content</a>
+    <header class="site-header sticky -top-13 z-20 border-b">
+      <div class="wrap flex h-13 items-center gap-3">
+        <a href="/" class="mr-auto flex items-center gap-2.5 text-lg font-bold tracking-tight"><Logo class="size-7" />{site.title}</a>
+        <button type="button" data-theme-toggle aria-label="Switch between dark and light" class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+          <Sun className="hidden dark:block" aria-hidden />
+          <Moon className="dark:hidden" aria-hidden />
+        </button>
+      </div>
       <nav aria-label="Main">
-        <ul>
+        <ul class="wrap flex justify-between gap-x-1 sm:justify-start sm:gap-x-7">
           {
             site.nav.map(({ href, label }) => (
               <li>
-                <a href={href} aria-current={path === href ? 'page' : undefined}>
+                <a
+                  href={href}
+                  aria-current={path === href ? 'page' : undefined}
+                  class="-mb-px flex h-12 items-center border-b-2 border-transparent text-[0.95rem] text-muted-foreground transition-colors duration-200 hover:text-foreground aria-[current]:border-warm aria-[current]:text-foreground"
+                >
                   {label}
                 </a>
               </li>
@@ -77,15 +94,42 @@ const jsonLd = article && {
         </ul>
       </nav>
     </header>
-    <main id="main" tabindex="-1"><slot /></main>
-    <footer>
-      <ul>
-        {site.social.map(({ href, label }) => <li><a href={href} rel="me noopener">{label}</a></li>)}
-      </ul>
-      <p>© {new Date().getFullYear()} {site.author}. Code under Apache 2.0.</p>
+    <main id="main" tabindex="-1" class:list={['grow', overlap && '-mt-[calc(6.25rem+1px)]']}><slot /></main>
+    <footer class="mt-24 border-t">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-[1fr_2fr]">
+        <div class="flex flex-col gap-3">
+          <Logo class="size-12" />
+          <p class="max-w-[36ch] text-muted-foreground">{site.description}</p>
+        </div>
+        <ul class="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+          {
+            site.social.map(({ href, label }) => (
+              <li class="border-b">
+                <a href={href} rel="me noopener" class="group flex min-h-14 items-center justify-between text-xl font-medium tracking-tight">
+                  {label}
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-5 text-muted-foreground transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-warm"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="text-sm text-muted-foreground md:col-span-2">
+          © {new Date().getFullYear()} {site.author}. Code under <a class="link" href="https://github.com/abhiTronix/abhitronix.github.io/blob/master/LICENSE">Apache 2.0</a>.
+        </p>
+      </div>
     </footer>
     <script>
       import '@/scripts/analytics';
+
+      document.querySelector('[data-theme-toggle]')!.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+        } catch {}
+      });
     </script>
   </body>
 </html>

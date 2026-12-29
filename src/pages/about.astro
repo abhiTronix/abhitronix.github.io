@@ -1,6 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '@/assets/abhishek.jpg';
+import PageHead from '@/components/PageHead.astro';
 import Base from '@/layouts/Base.astro';
 import { Content } from '../content/about.md';
 ---
 
-<Base title="About"><h1>About</h1><div class="prose"><Content /></div></Base>
+<Base title="About" description="Abhishek Thakur, creator of VidGear and DeFFcode, on robots, vision and open source." overlap>
+  <PageHead title="About" curve="brain" />
+  <div class="wrap grid items-start gap-x-16 gap-y-10 pt-14 md:grid-cols-[2fr_3fr]">
+    <Image src={photo} alt="Abhishek Thakur" widths={[360, 720]} sizes="(min-width: 48rem) 28rem, 90vw" class="w-full rounded-xl max-md:max-w-sm" />
+    <div class="prose text-lg sm:prose-lg [&>p:first-child]:mt-0"><Content /></div>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+import { markPath } from '@/lib/lorenz';
+---
+
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true" {...Astro.props}>
+  <defs>
+    <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="4" x2="28" y1="0" y2="0">
+      <stop stop-color="var(--warm)"></stop>
+      <stop offset="1" stop-color="var(--cool)"></stop>
+    </linearGradient>
+  </defs>
+  <path d={markPath} stroke="url(#mark)" stroke-width="2.4" stroke-linejoin="round"></path>
+</svg>

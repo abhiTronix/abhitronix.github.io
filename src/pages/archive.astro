@@ -1,12 +1,72 @@
 ---
+import Curve from '@/components/Curve.astro';
+import PageHead from '@/components/PageHead.astro';
+import Tags from '@/components/Tags.astro';
 import Base from '@/layouts/Base.astro';
-import { getPosts, tagUrl } from '@/lib/posts';
+import { formatDate, getPosts } from '@/lib/posts';
+
 const posts = await getPosts();
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const count = (tag: string) => posts.filter((p) => p.data.tags.includes(tag)).length;
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => count(b) - count(a) || a.localeCompare(b));
 ---
 
-<Base title="Posts">
-  <h1>Posts</h1>
-  <ul>{tags.map((t) => <li><a href={tagUrl(t)}>{t}</a></li>)}</ul>
-  <ul>{posts.map((p) => <li><a href={p.url}>{p.data.title}</a></li>)}</ul>
+<Base title="Blog" description="Build notes on humanoid robots, computer vision, 3D printing and the Raspberry Pi." overlap>
+  <PageHead title="Blog" curve="sketch">
+    <p class="mt-4 max-w-[48ch] text-lg text-pretty sm:text-xl">How I built a humanoid head: eyes, brain, jaw and skull, with the mistakes left in.</p>
+  </PageHead>
+  <div class="wrap pt-10">
+    <h2 class="sr-only">Topics</h2>
+    <Tags tags={tags} class="max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:py-1 max-sm:whitespace-nowrap">
+      <li>
+        <a href="/archive/" data-tag="" aria-current="true" class="flex min-h-9 items-center rounded-full border bg-background px-3.5 text-sm transition-colors duration-200 hover:border-warm aria-[current]:border-warm aria-[current]:bg-warm aria-[current]:text-primary-foreground">All</a>
+      </li>
+    </Tags>
+    <p class="mt-6 text-muted-foreground" role="status" data-count>{posts.length} posts</p>
+    <h2 class="sr-only">Posts</h2>
+    <ul class="mt-4">
+      {
+        posts.map((p) => (
+          <li class="border-b" data-tags={JSON.stringify(p.data.tags.map((t) => t.toLowerCase()))}>
+            <a href={p.url} class="group grid grid-cols-[4.5rem_1fr] items-center gap-x-5 py-6 sm:grid-cols-[8rem_1fr_auto] sm:gap-x-10">
+              <Curve name={p.data.scene} class="w-full transition-transform duration-500 ease-out group-hover:scale-110" />
+              <div>
+                <h3 class="text-xl font-bold tracking-tight transition-colors duration-200 group-hover:text-warm sm:text-2xl">{p.data.title}</h3>
+                <p class="mt-1.5 max-w-[60ch] text-pretty text-muted-foreground">{p.data.subtitle}</p>
+                <p class="mt-2 text-sm text-muted-foreground sm:hidden">{formatDate(p.date)}</p>
+              </div>
+              <p class="text-right text-sm text-muted-foreground max-sm:hidden">{formatDate(p.date)}<br />{p.minutes} min read</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-tag]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-tags]')];
+  const status = document.querySelector<HTMLElement>('[data-count]')!;
+
+  function show() {
+    // Old links spell tags in any case. An unknown tag shows everything.
+    const asked = new URLSearchParams(location.search).get('tag')?.toLowerCase() ?? '';
+    const tag = links.some((a) => a.dataset.tag === asked) ? asked : '';
+    for (const a of links) {
+      if (a.dataset.tag === tag) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    for (const row of rows) row.hidden = tag !== '' && !JSON.parse(row.dataset.tags!).includes(tag);
+    const n = rows.filter((row) => !row.hidden).length;
+    status.textContent = n === 1 ? '1 post' : `${n} posts`;
+  }
+  for (const a of links)
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.href);
+      show();
+    });
+  addEventListener('popstate', show);
+  show();
+</script>
