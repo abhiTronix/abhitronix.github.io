@@ -137,50 +137,18 @@ test('visits can be counted on the live address', async ({ page, baseURL }) => {
     expect(await page.evaluate((h) => fetch(`https://${h}/g/collect`, { method: 'POST' }).then((r) => r.ok, () => false), host), host).toBe(true);
 });
 
-test('the project notice stays closed once closed', async ({ page }) => {
-  const notice = page.getByRole('complementary', { name: 'New project' });
-  await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null)); // redrawing it at every size is slow
-  await page.goto('/');
-  await expect(notice.getByRole('link')).toHaveAttribute('href', 'https://abhitronix.github.io/fast-mcp-gears/latest/');
-  const size = page.viewportSize()!;
-  await page.emulateMedia({ reducedMotion: 'reduce' }); // no slide, so positions are final
-  for (const [width, height] of [[320, 568], [320, 640], [360, 640], [390, 800], [667, 375], [768, 640], [768, 768], [1023, 768], [1024, 600], [1280, 500], [1920, 1080]]) {
-    await page.setViewportSize({ width, height });
-    const covered = await page.evaluate(() => {
-      const box = document.querySelector('[data-promo]')!.getBoundingClientRect();
-      return [...document.querySelectorAll('.hero h1, .hero h1 ~ p, .hero h1 ~ div a, .hero > .wrap:not(:has(h1))')].some((e) => {
-        const b = e.getBoundingClientRect();
-        return box.width > 0 && box.left < b.right && b.left < box.right && box.top < b.bottom && b.top < box.bottom;
-      });
-    });
-    expect(covered, `covers text at ${width} by ${height}`).toBe(false);
-  }
-  await page.setViewportSize(size);
-  // Floats on wide screens, scrolls away on small ones
-  await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' }));
-  if (size.width >= 1024) await expect(notice).toBeInViewport({ ratio: 1 });
-  else await expect(notice).not.toBeInViewport();
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await notice.getByRole('button', { name: 'Close this notice' }).click();
-  await expect(notice).toBeHidden();
-  await page.reload();
-  await expect(page.locator('.hero')).toHaveClass(/no-gl/); // scripts have run
-  await expect(notice).toBeHidden();
-});
-
-test('opening the announced project or pressing Escape closes the notice', async ({ page }) => {
-  const notice = page.getByRole('complementary', { name: 'New project' });
-  await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null)); // drawing it is slow
+test('the announcement goes for good when closed or opened', async ({ page }) => {
+  const notice = page.getByRole('complementary', { name: 'Announcement' });
   await page.route('**/fast-mcp-gears/**', (route) => route.fulfill({ body: 'docs', contentType: 'text/html' }));
-  await page.goto('/');
-  await notice.getByRole('link').click();
-  await page.waitForURL('**/fast-mcp-gears/latest/');
-  await page.goto('/');
-  await expect(page.locator('.hero')).toHaveClass(/no-gl/); // scripts have run
+  await page.goto('/about/');
+  await notice.getByRole('button', { name: 'Close this announcement' }).click();
+  await expect(notice).toBeHidden();
+  await page.goto('/archive/');
   await expect(notice).toBeHidden();
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(notice).toBeVisible();
-  await page.keyboard.press('Escape');
+  await notice.getByRole('link').click();
+  await page.waitForURL('https://abhitronix.github.io/fast-mcp-gears/latest/');
+  await page.goto('/about/');
   await expect(notice).toBeHidden();
 });

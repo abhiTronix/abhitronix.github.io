@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { Font } from 'astro:assets';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Moon, Sun, X } from 'lucide-react';
 import Logo from '@/components/Logo.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { site } from '@/lib/site';
@@ -22,8 +22,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const path = Astro.url.pathname;
 
-// Dark unless the visitor chose light. Runs before first paint so the theme never flashes.
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`;
+// Dark unless the visitor chose light, and no notice once closed. Runs before first paint so neither flashes.
+const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark');if(localStorage.getItem('closed')==='${site.notice.id}')document.documentElement.classList.add('notice-closed')}catch(e){}`;
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).digest('base64')}`);
 
 const jsonLd = article && {
@@ -68,6 +68,16 @@ const jsonLd = article && {
   </head>
   <body>
     <a href="#main" class={`${buttonVariants()} fixed top-2 left-2 z-50 not-focus:sr-only`}>Skip to content</a>
+    <aside class="notice border-b" aria-label="Announcement" data-notice={site.notice.id}>
+      <div class="wrap flex h-full items-center justify-between gap-2">
+        <a href={site.notice.href} class="group flex h-full min-w-0 items-center gap-3 text-[0.95rem]">
+          <span class="flex shrink-0 items-center gap-2 rounded-full border border-warm/40 bg-warm/12 px-2.5 py-0.5 text-sm font-bold text-warm"><span class="size-1.5 rounded-full bg-warm" aria-hidden="true"></span>{site.notice.label}</span>
+          <span class="truncate max-sm:sr-only">{site.notice.text}</span>
+          <span class="flex shrink-0 items-center gap-1 font-medium sm:max-md:sr-only">Try it<ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden /></span>
+        </a>
+        <button type="button" hidden aria-label="Close this announcement" class={`-mr-3 ${buttonVariants({ variant: 'ghost', size: 'icon-lg' })}`}><X aria-hidden /></button>
+      </div>
+    </aside>
     <header class="site-header sticky -top-13 z-20 border-b">
       <div class="wrap flex h-13 items-center gap-3">
         <a href="/" class="mr-auto flex items-center gap-2.5 text-lg font-bold tracking-tight"><Logo class="size-7" />{site.title}</a>
@@ -123,6 +133,16 @@ const jsonLd = article && {
     </footer>
     <script>
       import '@/scripts/analytics';
+
+      const notice = document.querySelector<HTMLElement>('[data-notice]')!;
+      notice.querySelector('button')!.hidden = false;
+      for (const part of notice.querySelectorAll('a, button'))
+        part.addEventListener('click', () => {
+          document.documentElement.classList.add('notice-closed');
+          try {
+            localStorage.setItem('closed', notice.dataset.notice!);
+          } catch {}
+        });
 
       document.querySelector('[data-theme-toggle]')!.addEventListener('click', () => {
         const dark = document.documentElement.classList.toggle('dark');

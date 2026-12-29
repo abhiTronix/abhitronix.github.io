@@ -12,6 +12,13 @@ export const site = {
     { href: '/profile/', label: 'Profile' },
     { href: '/about/', label: 'About' },
   ],
+  /** Bar above every page. Change `id` to show a new one to people who closed the last. */
+  notice: {
+    id: 'fast-mcp-gears',
+    label: 'Fast MCP Gears',
+    text: 'Let your AI agent watch, edit and stream video.',
+    href: 'https://abhitronix.github.io/fast-mcp-gears/latest/',
+  },
   social: [
     { href: 'https://github.com/abhiTronix', label: 'GitHub' },
     { href: 'https://www.linkedin.com/in/abhishek-abhitronix/', label: 'LinkedIn' },

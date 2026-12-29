@@ -132,6 +132,28 @@
   }
 }
 
+/* Announcement bar, in the attractor's two colours */
+:root {
+  --notice: 2.75rem;
+}
+.notice-closed {
+  --notice: 0px;
+}
+.notice {
+  height: var(--notice);
+  overflow: clip;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--warm) 14%, var(--background)), var(--background) 50%, color-mix(in oklab, var(--cool) 16%, var(--background)));
+  transition: height 300ms var(--ease-out), display 300ms allow-discrete;
+}
+.notice-closed .notice {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    transition: none;
+  }
+}
+
 /* Clear over the top of the page, solid once it has scrolled */
 .site-header {
   background: var(--background);
