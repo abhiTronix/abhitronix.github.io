@@ -153,6 +153,15 @@ test('projects are listed once, with stars from GitHub', async ({ page, baseURL 
   expect(names).toEqual([...new Set(names)]);
 });
 
+test('banner lines are drawn to the end', async ({ page }) => {
+  await page.goto('/about/');
+  const lines = page.locator('svg.draw path');
+  await expect(lines.first()).toHaveAttribute('pathLength', '1');
+  // Any other value measures the dash in screen pixels, so an enlarged line stops short
+  await expect(lines.first()).toHaveCSS('vector-effect', 'none');
+  await expect(lines.first()).toHaveCSS('stroke-dashoffset', '0px');
+});
+
 test('the announcement goes for good when closed or opened', async ({ page }) => {
   const notice = page.getByRole('complementary', { name: 'Announcement' });
   await page.route('**/fast-mcp-gears/**', (route) => route.fulfill({ body: 'docs', contentType: 'text/html' }));

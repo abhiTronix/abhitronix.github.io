@@ -17,9 +17,10 @@ const { name, animate, class: className } = Astro.props;
       <stop offset="1" stop-color="var(--cool)"></stop>
     </linearGradient>
   </defs>
+  {/* A line that is being drawn has to scale: the other kind measures its dashes in screen pixels and stops short */}
   {
     curves[name].paths.map((d, i) => (
-      <path d={d} pathLength="1" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" style={`--i:${i}`} />
+      <path d={d} pathLength="1" stroke-width="1.25" vector-effect={animate ? undefined : 'non-scaling-stroke'} stroke-linejoin="round" style={`--i:${i}`} />
     ))
   }
 </svg>
