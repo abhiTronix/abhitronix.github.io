@@ -123,18 +123,34 @@ test('the theme choice is remembered', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveClass('dark');
 });
 
-test('visits can be counted on the live address', async ({ page, baseURL }) => {
-  // The local build under the live host name. Nothing reaches Google.
-  await page.route('https://abhitronix.github.io/**', async (route) => {
+/** The local build under the live host name, for what only runs there. */
+const live = (page: Page, baseURL?: string) =>
+  page.route('https://abhitronix.github.io/**', async (route) => {
     const response = await page.request.get(baseURL + new URL(route.request().url()).pathname);
     await route.fulfill({ response });
   });
+
+test('visits can be counted on the live address', async ({ page, baseURL }) => {
+  await live(page, baseURL); // nothing reaches Google
   await page.route(/googletagmanager|google-analytics|analytics\.google/, (route) => route.fulfill({ body: '', contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
   const loaded = page.waitForRequest(/googletagmanager\.com\/gtag\/js\?id=G-XMZCQ3KBNJ/);
   await page.goto('https://abhitronix.github.io/about/');
   await loaded;
   for (const host of ['analytics.google.com', 'www.google-analytics.com', 'region1.google-analytics.com'])
     expect(await page.evaluate((h) => fetch(`https://${h}/g/collect`, { method: 'POST' }).then((r) => r.ok, () => false), host), host).toBe(true);
+});
+
+test('projects are listed once, with stars from GitHub', async ({ page, baseURL }) => {
+  await live(page, baseURL);
+  await page.route(/googletagmanager/, (route) => route.abort());
+  await page.route('https://api.github.com/**', (route) =>
+    route.fulfill({ json: { items: [{ name: 'vidgear', stargazers_count: 98765 }] }, headers: { 'access-control-allow-origin': '*' } }),
+  );
+  await page.goto('https://abhitronix.github.io/');
+  await expect(page.locator('[data-stars=vidgear]')).toHaveText(['98,765', '98,765']);
+  await expect(page.locator('[data-stars=deffcode]')).toHaveText(/^\d+$/); // not in the answer, so unchanged
+  const names = await page.locator('#projects h3').allTextContents();
+  expect(names).toEqual([...new Set(names)]);
 });
 
 test('the announcement goes for good when closed or opened', async ({ page }) => {

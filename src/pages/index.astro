@@ -15,7 +15,7 @@ import { beta, rho, sigma } from '@/lib/lorenz';
 const posts = (await getPosts()).slice(0, 3);
 const n = (value: number) => value.toLocaleString('en-US');
 const pin = (name: string) => github.pinned.find((p) => p.name === name)!;
-const { downloads, toolchains } = github;
+const { downloads } = github;
 const millions = Math.floor((downloads.vidgear + downloads.deffcode) / 100_000) / 10;
 
 const libraries = [
@@ -35,7 +35,7 @@ const libraries = [
   },
 ];
 // Anything newly pinned on GitHub shows up here by itself
-const others = [...github.pinned.filter((p) => !['vidgear', 'deffcode'].includes(p.name)), toolchains].sort(
+const others = github.pinned.filter((p) => !['vidgear', 'deffcode'].includes(p.name)).sort(
   (a, b) => b.stargazerCount - a.stargazerCount,
 );
 const plain = (text: string) => text.replace(/:\w+:|\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/\s+/g, ' ').trim();
@@ -109,7 +109,7 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
             <h3 class="mt-7 text-3xl font-bold tracking-tight">{p.title}</h3>
             <p class="mt-3 max-w-[52ch] text-lg text-pretty text-muted-foreground">{p.text}</p>
             <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              <span class="flex items-center gap-1.5"><Star className="size-4 text-warm" aria-hidden />{n(p.stargazerCount)} stars</span>
+              <span class="flex items-center gap-1.5"><Star className="size-4 text-warm" aria-hidden /><span><span data-stars={p.name}>{n(p.stargazerCount)}</span> stars</span></span>
               <span>{n(p.downloads)} downloads</span>
             </p>
             <div class="mt-6 flex h-12 items-center justify-between rounded-lg border bg-card pl-4">
@@ -134,7 +134,7 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
               <h3 class="text-xl font-bold tracking-tight break-words transition-colors duration-200 group-hover:text-warm">{p.name}</h3>
               <p class="max-w-[62ch] text-pretty text-muted-foreground">{plain(p.description)}</p>
               <p class="flex items-center gap-4 text-sm text-muted-foreground tabular-nums md:justify-self-end">
-                {p.stargazerCount > 0 && <span class="flex items-center gap-1.5"><Star className="size-3.5 text-warm" aria-hidden />{n(p.stargazerCount)}<span class="sr-only"> stars</span></span>}
+                {p.stargazerCount > 0 && <span class="flex items-center gap-1.5"><Star className="size-3.5 text-warm" aria-hidden /><span data-stars={p.name}>{n(p.stargazerCount)}</span><span class="sr-only"> stars</span></span>}
                 {p.primaryLanguage.name}
                 <ArrowUpRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </p>
@@ -149,12 +149,12 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
   <section class="wrap pt-28 sm:pt-40" aria-labelledby="record-title">
     <h2 id="record-title" class="sr-only">Achievements</h2>
     <p class="record max-w-[24ch] text-[clamp(1.5rem,3.1vw,2.4rem)] leading-[1.6] font-semibold tracking-tight sm:max-w-none">
-      <span>VidGear has <b>{n(pin('vidgear').stargazerCount)} stars</b> on GitHub and <b>{n(downloads.vidgear)} downloads</b> from PyPI.</span>{' '}
+      <span>VidGear has <b><span data-stars="vidgear">{n(pin('vidgear').stargazerCount)}</span> stars</b> on GitHub and <b>{n(downloads.vidgear)} downloads</b> from PyPI.</span>{' '}
       <span>DeFFcode adds <b>{n(downloads.deffcode)}</b> more.</span>{' '}
       <span>TAUGV-CSR, a ground robot that carries a crawling one, was <b>North Zone winner</b> at DRDO's DRUSE 2018.</span>
     </p>
     <p class="mt-8 max-w-[62ch] text-muted-foreground">
-      Counted by GitHub and PyPI on {formatDate(new Date(github.updated))}. Both libraries are archived on Zenodo, so you can cite them:{' '}
+      Downloads counted by PyPI on {formatDate(new Date(github.updated))}. Both libraries are archived on Zenodo, so you can cite them:{' '}
       <a class="link" href="https://doi.org/10.5281/zenodo.25457942">VidGear</a> and <a class="link" href="https://doi.org/10.5281/zenodo.25424721">DeFFcode</a>.
     </p>
   </section>
@@ -208,7 +208,7 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
       linear-gradient(to top, var(--background), transparent 22%),
       radial-gradient(ellipse 62rem 34rem at 12% 82%, color-mix(in oklab, var(--background) 88%, transparent), transparent 72%);
   }
-  .record span {
+  .record > span {
     color: var(--muted-foreground);
   }
   .record b {
@@ -268,6 +268,7 @@ const frame = `data:image/png;base64,${(await sharp('src/assets/gallery/22.webp'
 
 <script>
   import { start } from '@/scripts/attractor';
+  import '@/scripts/stars';
 
   start(document.querySelector<HTMLElement>('[data-attractor]')!);
 

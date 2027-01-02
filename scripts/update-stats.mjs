@@ -16,7 +16,6 @@ const { data, errors } = await get('https://api.github.com/graphql', {
   body: JSON.stringify({
     query: `{ user(login: "abhiTronix") {
       pinnedItems(first: 6, types: REPOSITORY) { nodes { ${repo} } }
-      toolchains: repository(name: "raspberry-pi-cross-compilers") { ${repo} }
     } }`,
   }),
 });
@@ -28,9 +27,9 @@ const downloads = {
   vidgear: await pypi('vidgear'),
   deffcode: await pypi('deffcode'),
 };
-const { pinnedItems, toolchains } = data.user;
+const { pinnedItems } = data.user;
 if (!pinnedItems.nodes.length || Object.values(downloads).some((n) => !(n > 0))) throw new Error('Incomplete data');
 writeFileSync(
   new URL('../src/data/github.json', import.meta.url),
-  `${JSON.stringify({ updated: today, downloads, toolchains, pinned: pinnedItems.nodes }, null, 2)}\n`,
+  `${JSON.stringify({ updated: today, downloads, pinned: pinnedItems.nodes }, null, 2)}\n`,
 );

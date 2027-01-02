@@ -78,7 +78,7 @@ npm run build && npm test
 
 The tests open every page on a phone and a desktop screen. They check old addresses and heading links, accessibility in both themes, widths from 320 to 1920 pixels, the animation controls, the gallery and use without scripts.
 
-Every push to `master` builds the site, runs the tests, and publishes to GitHub Pages only if they all pass. The same run happens every Monday to refresh the project numbers. Pull requests are tested but not published.
+Every push to `master` builds the site, runs the tests, and publishes to GitHub Pages only if they all pass. The same run happens every day to refresh the pinned projects and download counts. Star counts also update in the browser on every visit. Pull requests are tested but not published.
 
 <!--
 ## Files other projects depend on
@@ -89,7 +89,7 @@ VidGear and DeFFcode load these from this site, so never move, rename or delete 
 - `public/img/deffcode/orange_img.png`
 - everything in `public/html/`
 
-The docs of three projects share this domain at `/vidgear/`, `/deffcode/` and `/fast-mcp-gears/`. Do not add pages at those addresses.
+The docs of four projects share this domain at `/vidgear/`, `/deffcode/`, `/fast-mcp-gears/` and `/Orthotile/`. Do not add pages at those addresses.
 -->
 
 ## Built with

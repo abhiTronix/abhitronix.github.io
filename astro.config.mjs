@@ -24,7 +24,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: https://img.shields.io https://*.google-analytics.com https://*.googletagmanager.com",
         "font-src 'self' data:",
-        "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com",
+        "connect-src 'self' https://api.github.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com",
         'frame-src https://www.youtube-nocookie.com',
         "object-src 'none'",
         "base-uri 'self'",

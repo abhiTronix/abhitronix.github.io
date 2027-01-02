@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
+import github from '../src/data/github.json' with { type: 'json' };
 import liveAnchors from './live-anchors.json' with { type: 'json' };
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'URL checks do not depend on the device'));
@@ -15,6 +16,12 @@ const hotlinks = [
     'anamorphic.mp4', 'ten_bit422.mkv', 'gray.mkv', 'anim.gif', 'corrupt.ts', 'truncated.ts', 'raw.h264',
   ].map((f) => `/html/vidstab_tests/${f}`),
 ];
+// Docs of other repos on this domain. Newly pinned ones turn up by themselves when the numbers are refreshed.
+const siblings = new Set(['vidgear', 'deffcode', 'fast-mcp-gears', 'Orthotile']);
+for (const { homepageUrl } of github.pinned) {
+  const dir = homepageUrl?.match(/^https:\/\/abhitronix\.github\.io\/([^/]+)/)?.[1];
+  if (dir) siblings.add(dir);
+}
 const pages = ['/', '/about/', '/archive/', '/archive/?tag=Artificial+Intelligence', '/portfolio/', '/gallery/', '/page2/', '/2019/01/15/VC4CL-1/', '/offline.html'];
 const files = ['/feed.xml', '/sitemap.xml', '/robots.txt', '/sw.js', '/pwa/manifest.json', '/google554610f2f14e1c1c.html'];
 
@@ -53,7 +60,7 @@ test('no page links to a missing file, page or heading', async ({ request }) => 
     html.set(page, await (await request.get(page)).text());
     for (const [, raw] of html.get(page)!.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const url = new URL(raw.replaceAll('&amp;', '&'), `https://abhitronix.github.io${page}`);
-      if (url.host !== 'abhitronix.github.io' || /^\/(vidgear|deffcode|fast-mcp-gears)(\/|$)/.test(url.pathname)) continue;
+      if (url.host !== 'abhitronix.github.io' || siblings.has(url.pathname.split('/')[1])) continue;
       const res = await request.get(url.pathname);
       if (res.status() !== 200) broken.add(`${page} -> ${raw}`);
       else if (res.headers()['content-type'].startsWith('text/html')) {
@@ -66,7 +73,7 @@ test('no page links to a missing file, page or heading', async ({ request }) => 
 });
 
 test('other repos own these paths', () => {
-  for (const dir of ['vidgear', 'deffcode', 'fast-mcp-gears']) expect(existsSync(`dist/${dir}`), dir).toBe(false);
+  for (const dir of siblings) expect(existsSync(`dist/${dir}`), dir).toBe(false);
 });
 
 test('published pictures carry no camera metadata such as GPS', async () => {
